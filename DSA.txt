@@ -1,0 +1,2365 @@
+Data
+=====
+It is a raw facts, figures and information that can be analyzed and used for various purpose.
+
+Data can be in various forms like images, audio, video, text, table and etc.
+
+Entire IT industry depend upon data.
+
+ex:
+	1) Databases are used to store the data.
+	2) Programming languages are used process the data.
+	3) AI is used to analyze and generate the data. 
+
+
+										DSA:2
+									     ----------
+Data Structures 
+===============
+It is a specialized format to organizing, managing and storing the data in a computer so that we can access and modify efficiently.
+
+Data structures describe how can we store the data efficiently and save some memory.
+
+We have two types of data structures.
+
+Diagram: DSA2.1
+
+Primitive data structures are used to store single values i.e integer,float,boolean and char.
+
+Primitive data structures are not designed for bunch of data.
+
+Non-Primitive data structures are designed for large amount of data.
+
+There are four ways to learn data structures.
+
+1) Learn at least one programming language.
+   ex:
+	C, C++, Java, Python 
+
+2) Learn complexities.
+   ex:
+	Time complexity 
+	Space complexity 	 
+
+3) Learn Data Structures and Algorithms 
+   ex:
+	Data Structure		Algorithm 
+	--------------		----------
+	String			Searching 			 
+	Array 			Sorting 
+	LinkedList 		Divide and Conquer
+	Stack 			Hashing 
+	Queue 			Recursion 
+	Trees			Dynamic programming 
+	Graphs 			Tree and Graph Traversal
+	
+4) Practive all programs on DSA platforms.
+   ex:
+	HackerRank 
+	LeetCode 
+	CodeChef 
+	and etc. 
+   
+
+Pseudo Code 
+===========
+It is a simplified , humand readable describtion of a algorithm which is used to outline the logic of algorithm or a program.
+
+It is a not a actual programming language but makes programmers to understand and design algorithms before coding them in a perticular language.
+
+Diagram: DSA2.2
+
+
+Q) Write a pseudo code to perform sum of two numbers?
+
+
+	BEGIN 
+		DECLARE a,b;
+
+		PRINT "Enter the First number"
+		INPUT a 
+
+		PRINT "Enter the Second number"
+		INPUT b
+
+		sum = a+b;
+
+		PRINT sum
+	END 
+
+Flowchart : DSA2.3
+
+
+Java program 
+-------------
+import java.util.Scanner;
+class Test
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the first number :");
+		int a = sc.nextInt();
+		System.out.println("Enter the second number :");
+		int b = sc.nextInt();
+
+		int c = a + b;
+		
+		System.out.println(c); 
+	}
+}
+
+.Net Program 
+-------------
+using System;
+class Test
+{
+	static void Main()
+	{
+		Console.WriteLine("Enter the first number");
+		int a = int.Parse(Console.ReadLine());
+
+		Console.WriteLine("Enter the second number");
+		int b = int.Parse(Console.ReadLine());
+
+		int c = a + b;
+
+		Console.WriteLine($"sum of two numbers is = {c}");
+	}
+}
+
+Python program 
+---------------
+a = int(input("Enter the first number"));
+b = int(input("Enter the second number"));
+
+c = a + b;
+
+print(f"sum of two numbers is = {c}");
+
+
+Time complexity 
+=================
+Time complexity measures execution time of an algorithm based on input size.
+
+It is expressed by big 'O' notation and provides upper bond on the growth rate.
+
+ex:
+	O(1) 
+	O(n) 
+	and etc.
+
+
+
+Linear Search 
+=============
+In linear search we sequentially visit each element of an array untill that target element is found.
+
+Linear search can be used for sorted array and unsorted array.
+
+Sample Example:
+	input:
+			arr = 6 9 1 5 2 8 4	
+			target = 4
+	output:
+			6
+Time complexity :
+
+	Best Case  :	O(1)
+	Worst Case :    O(n) 
+
+Diagram: DSA2.4	
+
+Space complexity :  O(1) 
+			
+	
+Program1
+---------
+input:
+	arr = 6 9 1 5 2 8 4	
+	target = 5
+output:
+	3
+
+
+class LinearSearchProgram 
+{
+	public static void main(String[] args)
+	{
+		int[] arr = {6,9,1,5,2,8,4};	
+		int target = 5;
+		
+		//caller method 
+		int index=linearSearch(arr,target);
+		if(index!=-1)
+			System.out.println("Element found in "+index+" index");
+		else
+			System.out.println("Element Not Found");
+	}
+	//callie method 
+	public static int linearSearch(int[] arr,int target)
+	{
+		for(int i=0;i<arr.length;i++)
+		{
+			if(arr[i]==target)
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+}
+
+program2
+--------
+class LinearSearchProgram 
+{
+	public static void main(String[] args)
+	{
+		String[] fruits = {"apple","banana","graphs","mango","orange"};
+		String target = "orange";
+		
+		//caller method 
+		int index=linearSearch(fruits,target);
+		if(index!=-1)
+			System.out.println("Element found in "+index+" index");
+		else
+			System.out.println("Element Not Found");
+	}
+	//callie method 
+	public static int linearSearch(String[] fruits,String target)
+	{
+		for(int i=0;i<fruits.length;i++)
+		{
+			if(fruits[i].equals(target))
+			{
+				return i;
+			}
+		}
+		return -1;
+	}
+}
+
+Program:3
+----------
+Q) Write a java program to find out number of occurance of a given number?
+
+input:
+	arr = 6 9 2 3 2 4 7 2 1 
+	target = 2
+
+output:
+	3	
+
+
+class LinearSearchProgram 
+{
+	public static void main(String[] args)
+	{
+		int[] arr = {6,9,2,3,2,4,7,2,1};
+		int target = 2;
+		
+		//caller method 
+		int result=linearSearch(arr,target);
+		
+		if(result>0)
+			System.out.println("Element present for "+result+" times");
+		else
+			System.out.println("Element Not Found");
+	}
+	//callie method 
+	public static int linearSearch(int[] arr,int target)
+	{
+		int cnt=0;
+		for(int i=0;i<arr.length;i++)
+		{
+			if(arr[i]==target)
+			{
+				cnt++;
+			}
+		}
+		return cnt;
+	}
+}
+
+Program :4
+-----------
+Write a java program to find out last occurance of a given element?
+
+input:
+	arr = 6 9 2 3 2 4 7 2 1 
+	target = 2
+
+output:
+	7	
+
+class LinearSearchProgram 
+{
+	public static void main(String[] args)
+	{
+		int[] arr = {6,9,2,3,2,4,7,2,1};
+		int target = 2;
+		
+		//caller method 
+		int index=linearSearch(arr,target);
+		
+		if(index!=-1)
+			System.out.println("Element present in "+index+" index");
+		else
+			System.out.println("Element Not Found");
+	}
+	//callie method 
+	public static int linearSearch(int[] arr,int target)
+	{
+		int index=-1;
+		for(int i=0;i<arr.length;i++)
+		{
+			if(arr[i]==target)
+			{
+				index=i;
+			}
+		}
+		return index;
+	}
+}
+	
+
+
+Assignment 
+==========
+Q) Write a pseudo code to check given number is even or odd and draw flow chart?
+
+
+
+										DSA:3
+									     ----------
+Binary Search 
+==============
+Binary search in java is more efficient algorithm which is used to find out the position of target value with in the sorted array or list. It operates on principle of repeatedly dividing search interval in half.
+
+Binary search works on sorted array.
+
+Time complexity : 
+			Best Case :  O(1)     - Constant Time 
+			Worst Case : O(log n) - Logarithmetic Time 
+
+Diagram: DSA3.1
+
+input:
+	arr = 1 2 3 4 5 6 7 8 9 10
+	target = 8 
+
+output:
+	7
+
+Diagram: DSA3.2
+
+ex:
+---
+class BinarySearchProgram 
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = {1,2,3,4,5,6,7,8,9,10};
+		int target = 8;
+		
+		int index = binarySearch(arr,target);
+		if(index!=-1)
+			System.out.println("Element found in "+index+" index");
+		else
+			System.out.println("Element Not Found");
+			
+	}
+	public static int binarySearch(int[] arr,int target)
+	{
+		int start = 0;
+		int end = arr.length-1;
+		
+		while(start<end)
+		{
+			int mid = (start+end)/2;
+			
+			if(arr[mid]==target)
+			{
+				return mid;
+			}
+			if(arr[mid]>target)
+			{
+				end = mid-1;
+			}
+			else
+			{
+				start = mid+1;
+			}
+		}
+		
+		return -1;
+	}
+}
+
+
+Dynamic Programming 
+===================
+It is a method of solving complex problem by breaking down to simpler sub-problems.
+
+It is a programming principle to solve complex problem by dividing into sub-problems.
+
+ex:
+	Recursion 
+	Largest Common Subsequence (LCS) 
+
+Recursion 
+----------
+A method which call itself for many number of times is called recursion.
+
+
+
+1) Write a java program to find out fibonacci series of a given number using recursion?
+
+input:
+	5
+
+output:
+	0 1 1 2 3 
+
+
+class FibonacciProgram 
+{
+	public static void main(String[] args) 
+	{
+		int n=5;
+		
+		for(int i=0;i<n;i++)
+		{
+			System.out.print(fibonacci(i)+" ");
+		}
+	}
+	public static int fibonacci(int n)
+	{
+		if(n<=1)
+		{
+			return n;
+		}
+		
+		return fibonacci(n-1)+fibonacci(n-2);
+	}
+}
+
+Q) Write a java program to find out factorial of a given number using recursion?
+
+input:
+	n = 5
+
+output:
+	120 
+
+
+class FactorialProgram 
+{
+	public static void main(String[] args) 
+	{
+		int n=5;
+		
+		System.out.println(factorial(n));
+	}
+	public static int factorial(int n)
+	{
+		if (n<0)
+			return -1;
+		
+		if(n==0)
+			return  1;
+		
+		return n * factorial(n-1);
+	}
+}
+
+Q) Write a java program to find out power of a number using recursion?
+
+input:
+	base = 5 , power = 3
+
+output:
+	125
+
+class FactorialProgram 
+{
+	public static void main(String[] args) 
+	{
+		int base=5,power=3;
+		
+		System.out.println(find(base,power));
+	}
+	public static int find(int base,int power)
+	{
+		if(power==0)
+		{
+			return 1;
+		}
+		
+		return base * find(base,power-1);
+			
+	}
+}
+
+Q) Write a java program to display reserve of a string using recursion?
+
+input:
+	hello
+
+output:
+	olleh 
+
+
+class ReverseString
+{
+	public static void main(String[] args) 
+	{
+		String str="hello";
+		
+		System.out.println(reverse(str,"",str.length()-1));
+		
+	}
+	public static String reverse(String str,String rev,int i)
+	{
+		if(i<0)
+		{
+			return rev;
+		}
+		
+		return reverse(str,rev+str.charAt(i),i-1);
+			
+	}
+}
+										DSA:4
+									     ----------
+Q) Write a java program to find out tower of hanoi using recursion?
+
+input:
+	3 
+
+output:
+	A --> C
+	A --> B
+	C --> B
+	A --> C
+	B --> A
+	B --> C
+	A --> C	
+
+
+class TowerOfHanoiProgram 
+{
+	public static void main(String[] args) 
+	{
+		towerOfHanoi(3,'A','B','C');
+	}
+	public static void towerOfHanoi(int n,char src,char aux,char dest)
+	{
+		if(n==1)
+		{
+			System.out.println(src+" --> "+dest);
+			return;
+		}
+		
+		towerOfHanoi(n-1,src,dest,aux);
+		towerOfHanoi(1,src,aux,dest);
+		towerOfHanoi(n-1,aux,src,dest);
+	}
+}
+
+	
+Longest Common Subsequence (LCS)
+================================
+Q)
+
+input:
+	ABCAB
+	AECB 
+
+output:
+	3
+
+Diagram : DSA4.1
+
+
+class LCSProgram 
+{
+	public static void main(String[] args) 
+	{
+		String firstStr="ABCAB";
+		String secondStr="AECB";
+		System.out.println(longestCommonSubsequence(firstStr,secondStr));
+	}
+	public static int longestCommonSubsequence(String s1,String s2)
+	{
+		return solve(s1,s2,0,0);	
+	}
+	public static int solve(String s1,String s2,int i,int j)
+	{
+		if(i==s1.length() || j==s2.length())
+		{
+			return 0;
+		}
+		
+		int ans=0;
+		if(s1.charAt(i) == s2.charAt(j))
+		{
+			ans = 1 + solve(s1,s2,i+1,j+1);
+		}
+		else
+		{
+			ans = Math.max(solve(s1,s2,i+1,j),solve(s1,s2,i,j+1));
+		}
+		
+		return ans;
+	}
+}
+
+
+Q)
+
+input:
+	ABCAB
+	AECB 
+
+output:
+	ACB 
+
+
+class LCSProgram 
+{
+	public static void main(String[] args) 
+	{
+		String firstStr="ABCAB";
+		String secondStr="AECB";
+		System.out.println(longestCommonSubsequence(firstStr,secondStr));
+	}
+	public static String longestCommonSubsequence(String s1,String s2)
+	{
+		return solve(s1,s2,0,0);	
+	}
+	public static String solve(String s1,String s2,int i,int j)
+	{
+		if(i==s1.length() || j==s2.length())
+		{
+			return "";
+		}
+		
+		String ans="";
+		if(s1.charAt(i) == s2.charAt(j))
+		{
+			ans = s1.charAt(i) + solve(s1,s2,i+1,j+1);
+		}
+		else
+		{
+			String option1 = solve(s1,s2,i+1,j);
+			String option2 = solve(s1,s2,i,j+1);
+			ans = (option1.length() > option2.length())?option1:option2;
+		}
+		
+		return ans;
+	}
+}
+
+
+										DSA:5
+									     ----------
+Bubble Sort 
+===========
+Bubble sort is a sorting algorithm which compares two adjacent elements in array and swap them until they are in intend order.
+
+Case			Complexity 		Description 
+-----			----------		-----------
+Best Case		O(n) (Linear Time)	when array is sorted order.  
+Average Case 		O(n²)(Quadratic Time)	When array elements are in random order
+Worst Case 		O(n²)(Quadratic Time)	When array elements are reversed order.
+
+Diagram: DSA5.1
+
+
+ex:
+
+input:
+	5 2 9 6 7 4 
+
+output:
+	2 4 5 6 7 9 
+
+
+class BubbleSortProgram 
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = {5,2,9,6,7,4};
+		
+		System.out.println("Original Array");
+		printArray(arr);
+		
+		bubbleSort(arr);
+		
+		System.out.println("Sorted Array");
+		printArray(arr);
+		
+	}
+	public static void bubbleSort(int[] arr)
+	{
+		for(int i=0;i<arr.length;i++)
+		{
+			for(int j=0;j<arr.length-1;j++)
+			{
+				if(arr[j] > arr[j+1])
+				{
+					int temp = arr[j];
+					arr[j] = arr[j+1];
+					arr[j+1] = temp;
+				}
+			}
+		}
+	}
+	
+	public static void printArray(int[] arr)
+	{
+		for(int i : arr)
+		{
+			System.out.print(i+" ");
+		}
+		System.out.println();
+	}
+}
+
+
+Selection Sort 
+===============
+Selection sort is a sorting algorithm which is used to find lower value from array and place it to front of an array.
+
+Case			Complexity 		Description 
+-----			----------		-----------
+Best Case		O(n²)(Quadratic Time)	when array is sorted order.  
+Average Case 		O(n²)(Quadratic Time)	When array elements are in random order
+Worst Case 		O(n²)(Quadratic Time)	When array elements are reversed order.
+
+Diagram: DSA5.2
+
+Note:
+-----
+In bubble sort we perform swapping logic inside inner loop of each iteration.
+In selection sort we perform swapping logic inside outer loop of each iteration.
+
+ex:
+---
+input:
+	5 2 9 6 7 4 
+
+output:
+	2 4 5 6 7 9 
+
+
+class SelectionSortProgram  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = {5,2,9,6,7,4};
+		
+		System.out.println("Original Array");
+		printArray(arr);
+		
+		selectionSort(arr);
+		
+		System.out.println("Sorted Array");
+		printArray(arr);
+	}
+	public static void selectionSort(int[] arr)
+	{
+		for(int i=0;i<arr.length-1;i++)
+		{
+			int minIndex = i;
+			
+			for(int j=i+1;j<arr.length;j++)
+			{
+				if(arr[j]<arr[minIndex])
+				{
+					minIndex = j;
+				}
+			}
+			//swapping logic 
+			int temp = arr[i];
+			arr[i]=arr[minIndex];
+			arr[minIndex]=temp;
+		}
+	}
+	public static void printArray(int[] arr)
+	{
+		for(int i:arr)
+		{
+			System.out.print(i+" ");
+		}
+		System.out.println();
+	}
+}
+
+
+										DSA:6
+									     ----------
+
+Insertion sort 
+==============
+Insertion sort is a sorting alogrithm which is used to placed unordered element to it's place in each iteration.
+
+Case		Complexity		Description 
+-----		----------		------------
+Best		O(n) (Linear Time)	when array is sorted order.
+Average Case 	O(n²)(Quadratic Time)	When array elements are in random order
+Worst Case 	O(n²)(Quadratic Time)	When array elements are reversed order.
+
+Diagram: DSA6.1
+
+Note:
+-----
+	In insertion sort we perform shifting instead of swapping.
+
+ex:
+---
+input:
+	6 2 4 0
+
+output:
+	0 2 4 6 
+
+
+class InsertionSortProgram  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = {6,2,4,0};
+		
+		System.out.println("Original Array");
+		printArray(arr);
+		
+		insertionSort(arr);
+		
+		System.out.println("Sorted Array");
+		printArray(arr);
+	}
+	public static void insertionSort(int[] arr)
+	{
+		for(int i=1;i<arr.length;i++)
+		{
+			int key = arr[i];
+			int j = i-1;
+			while(j>=0 && arr[j]>key)
+			{
+				arr[j+1]=arr[j];
+				j--;
+			}
+			arr[j+1]=key;
+		}
+	}
+	
+	
+	public static void printArray(int[] arr)
+	{
+		for(int i : arr)
+		{
+			System.out.print(i+" ");
+		}
+		System.out.println();
+	}
+}
+
+Divide and Conquer
+==================
+It is a algorthmic paradigm used in data structures and algorithms.
+
+It involves to divide a big problem into small sub-problems, solving them independently(recursively) and combine them to get final result.
+
+We have following list of alogrithms use divide and conquer strategy.
+ex:
+	Quick Sort 
+	Merge Sort 
+
+
+Quick Sort 
+============
+Quick sort is a high efficient, comparision based sorting algorithm which uses divide and conquer strategy to sort an array by partitioning around the pivot element.
+
+Case		Time Complexity		Description
+------		---------------		--------------
+Best		O(n log n)		Happens when the pivot divides the array into two nearly 
+					equal halves every time.
+
+Average		O(n log n)		On average, Quick Sort performs very well, better than 
+					other O(n log n) sorts due to low constant factors.
+
+Worst		O(n²)			Happens when the pivot is always the smallest or largest
+ 					element, leading to unbalanced partitions
+
+Note:
+	O(n log n) - Linearthemic Time 
+	O(n²) - Quadratic Time 	
+
+
+											DSA:7
+										     ----------
+Quick Sort Program
+-------------------
+input:
+	20 4 1 12 15 6 8
+
+output:
+	1 4 6 8 12 15 20
+
+
+class QuickSortProgram  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = {20,4,1,12,15,6,8};
+		
+		System.out.println("Original Array");
+		printArray(arr);
+		
+		quickSort(arr,0,arr.length-1);
+		
+		System.out.println("Sorted Array");
+		printArray(arr);
+		
+	}
+	public static void quickSort(int[] arr,int low,int high)
+	{
+		if(low<high)
+		{
+			int pi = partition(arr,low,high);
+			quickSort(arr,low,pi-1);
+			quickSort(arr,pi+1,high);
+		}
+	}
+	public static int partition(int[] arr,int low,int high)
+	{
+		int pivotal = arr[high];
+		int i = low-1;
+		for(int j=low;j<high;j++)
+		{
+			if(arr[j]<pivotal)
+			{
+				i++;
+				swap(arr,i,j);
+			}
+		}
+		swap(arr,i+1,high);
+		return i+1;
+	}
+	public static void swap(int[] arr,int i,int j)
+	{
+		int temp = arr[i];
+		arr[i]=arr[j];
+		arr[j]=temp;
+	}
+
+	public static void printArray(int[] arr)
+	{
+		for(int i : arr)
+		{
+			System.out.print(i+" ");
+		}
+		System.out.println();
+	}
+}
+
+Merge Sort 
+===========
+It is a divide and conquer technique used in data structures and algorithms. It works recursively dividing our array into sub arrays untill each sub array contains single element and merge sub arrays in a sorting manner.
+
+Case 		Time Complexity 
+----		---------------
+Best		O(n log n) (Linearthemic Time)
+Average 	O(n log n) (Linearthemic Time)
+Worst 		O(n log n) (Linearthemic Time)
+
+Diagram: DSA7.1
+
+Input:
+	5 8 9 1 6 7 
+
+Output:
+	1 5 6 7 8 9 
+
+
+class MergeSortProgram  
+{
+	public static void main(String[] args) 
+	{
+		int arr[] = {5,8,9,1,6,7};
+		
+		System.out.println("Original Array");
+		printArray(arr);
+		
+		divide(arr,0,arr.length-1);
+		
+		System.out.println("Sorted Array");
+		printArray(arr);
+	}
+	public static void divide(int[] arr,int left,int right)
+	{
+		if(left < right)
+		{
+			int mid = (left+right)/2;
+			divide(arr,left,mid);
+			divide(arr,mid+1,right);
+			conquer(arr,left,mid,right);
+		}
+	}
+	public static void conquer(int[] arr,int left,int mid,int right)
+	{
+		int n1 = mid-left+1;
+		int n2 = right - mid;
+			
+		int[] L = new int[n1];
+		int[] R = new int[n2];
+		
+		//merge and sort logic 
+		for(int i=0;i<n1;i++)
+			L[i]=arr[left+i];
+		for(int j=0;j<n2;j++)
+			R[j]=arr[mid+1+j];
+		
+		int i=0,j=0,k=left;
+		while(i<n1 && j<n2)
+		{
+			if(L[i] <= R[j])
+			{
+				arr[k++]=L[i++];
+			}
+			else
+			{
+				arr[k++]=R[j++];
+			}
+		}
+		//remaining elements
+		while(i<n1)
+		{
+			arr[k++]=L[i++];
+		}
+		while(j<n2)
+		{
+			arr[k++]=R[j++];
+		}
+	}
+	
+	public static void printArray(int[] arr)
+	{
+		for(int i: arr)
+		{
+			System.out.print(i+" ");
+		}
+		System.out.println();
+	}
+}
+
+											 DSA:8
+										     --------------
+LinkedList 
+==========
+LinkedList is a linear data structure where each element stores in a node.
+
+Each node contains data and pointer(reference).
+
+We have three types of LinkedList.
+
+1) Singular LinkedList 
+
+2) Doubly LinkedList 
+
+3) Circular LinkedList
+
+
+1) Singular LinkedList 
+-----------------------
+In singular LinkedList our node points to next node in a sequence. 
+
+In singular LinkedList we can read the elements only in forward direction.
+
+Diagram: DSA8.1
+
+ex:
+---
+class LinkedList
+{
+	class Node
+	{
+		int data;
+		Node next;
+		public Node(int data)
+		{
+			this.data=data;
+			this.next=null;
+		}
+	}
+	
+	Node head;
+	public void add(int data)
+	{
+		Node newNode = new Node(data);
+		
+		if(head==null)
+		{
+			head=newNode;
+		}
+		else
+		{
+			Node current=head;
+			while(current.next!=null)
+			{
+				current = current.next;
+			}
+			current.next=newNode;
+		}
+	}
+	public void printData()
+	{
+		Node current = head;
+		while(current!=null)
+		{
+			System.out.print(current.data+" ");
+			current = current.next;
+		}
+	}
+}
+class SingularLinkedList 
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add(5);
+		ll.add(7);
+		ll.add(9); 
+		
+		ll.printData();
+	}
+}
+
+2) Doubly LinkedList 
+----------------------
+In doubly LinkedList our node has reference to previous and next node.
+
+In doubly LinkedList we can read elements in bi-direction.
+
+Diagram: DSA8.2
+
+ex:
+---
+class LinkedList 
+{
+	class Node 
+	{
+		int data;
+		Node next,prev;
+		public Node(int data)
+		{
+			this.data=data;
+			this.next=null;
+			this.prev=null;
+		}
+	}
+	
+	Node head,tail;
+	public void add(int data)
+	{
+		Node newNode = new Node(data);	
+
+		if(head==null)
+		{
+			head = tail = newNode;
+		}
+		else
+		{
+			newNode.prev = tail;
+			tail.next = newNode;
+			tail = newNode;
+		}	
+	}
+	public void printForward()
+	{
+		Node current= head;
+		while(current!=null)
+		{
+			System.out.print(current.data+" ");
+			current = current.next;
+		}
+	}
+	public void printBackward()
+	{
+		Node current= tail;
+		while(current!=null)
+		{
+			System.out.print(current.data+" ");
+			current = current.prev;
+		}
+	}
+}
+class DoublyLinkedList  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add(5);
+		ll.add(3);
+		ll.add(7);
+		ll.printForward();
+		System.out.println();
+		ll.printBackward();
+	}
+}
+
+
+
+											 DSA:9
+										     --------------
+3) Circular LinkedList 
+======================
+In circular LinkedList our node refers to first node instead of null
+
+Diagram: DSA9.1
+
+ex:
+---
+class LinkedList 
+{
+	class Node
+	{
+		int data;
+		Node next;
+		public Node(int data)
+		{
+			this.data=data;
+			this.next =null;
+		}
+	}
+	Node head,tail;
+	public void add(int data)
+	{
+		Node newNode = new Node(data);	
+		if(head==null)
+		{
+			head = tail = newNode;
+			newNode.next=head; // pointing to itself
+		}
+		else
+		{
+			tail.next = newNode;
+			tail = newNode;
+			tail.next = head;
+		}
+	}
+	public void printData()
+	{
+		Node current = head;
+		do
+		{
+			System.out.print(current.data+" ");
+			current = current.next;
+		}
+		while (current!=head);
+	}
+}
+
+class CircularLinkedList  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add(5);
+		ll.add(7);
+		ll.add(3);
+		ll.printData();
+	}
+}
+
+Stack 
+======
+It is a linear data structure which follows LIFO (Last In First Out) order.
+
+It means element which is inserted at last is the element to remove first.
+ex:
+	Plate arrangements
+	Chair arragements 
+
+Key concepts
+------------
+1) push(E)
+---------
+	It is used to add the element to stack.
+
+2) pop()
+--------
+	It is used to return and remove element from stack.
+
+3) peek()
+--------
+	It is used to read toppest element from stack.
+
+4) isEmpty() 
+-----------
+	It is used to check stack is empty or not.
+
+
+Diagram : DSA9.2
+
+ex:
+---
+class MyStack 
+{
+	private int size;
+	private int[] stack;
+	private int top;
+	public MyStack(int size)
+	{
+		this.size = size;
+		stack = new int[size];
+		this.top=-1;
+	}
+	public void push(int data)
+	{
+		if(top<size-1)
+		{
+			stack[++top]=data;
+		}
+		else
+		{
+			System.out.println("Stack is Overflow");
+		}
+	}
+	public void printData()
+	{
+		for(int i=0;i<=top;i++)
+		{
+			System.out.print(stack[i]+" ");
+		}
+		System.out.println();
+	}
+	public int pop()
+	{
+		if(isEmpty())
+		{
+			System.out.println("Stack is Eempty");
+			return -1;
+		}
+		else
+		{
+			return stack[top--];
+		}
+	}
+	public boolean isEmpty()
+	{
+		return top == -1;
+	}
+	
+	public int peek()
+	{
+		if(isEmpty())
+		{
+			System.out.println("Stack is Empty");
+			return -1;
+		}
+		else
+		{
+			return stack[top];
+		}
+	}
+}
+class StackProgram 
+{
+	public static void main(String[] args) 
+	{
+		MyStack ms = new MyStack(5);
+		ms.push(10);
+		ms.push(20);
+		ms.push(30);
+		ms.push(40);
+		ms.push(50);
+		ms.printData();
+		
+		System.out.println("Pop Element : "+ms.pop());
+		
+		System.out.println("Peek Element :"+ms.peek());
+		
+		System.out.println("Stack is Empty ? :"+ms.isEmpty());
+	}
+}
+
+Queue
+======
+Queue is a linear data structure which follows FIFO(First In First Out) order.
+It means element which is inserted first is the element to remove first.
+ex:
+	Bank queue 
+	Ticket queue
+
+key points
+----------
+enqueue : It is used to insert the elements in a queue using rare.
+
+dequeue : It is used to return and remove the elements from a queue using front.
+
+peek    : It reads toppest element from front.
+
+isEmpty : It is used to check queue is empty or not.
+
+Diagram: DSA9.3
+
+
+class MyQueue
+{
+	private int front;
+	private int rare;
+	private int maxSize;
+	private int[] arr;
+	private int size;
+	
+	public MyQueue(int maxSize)
+	{
+		this.maxSize = maxSize;
+		arr = new int[maxSize];
+		front=0;
+		rare=-1;
+		size=0;
+	}
+	
+	public boolean isEmpty()
+	{
+		return  size == 0;
+	}
+	public void enqueue(int data)
+	{
+		if(size<maxSize)
+		{
+			rare++;
+			arr[rare]=data;
+			size++;
+		}
+		else
+		{
+			System.out.println("Queue is full");
+		}
+	}
+	
+	public void printData()
+	{
+		for(int i=front;i<=rare;i++)
+		{
+			System.out.print(arr[i]+" ");
+		}
+		System.out.println();
+	}
+	
+	public int dequeue()
+	{
+		if(isEmpty())
+		{
+			System.out.println("Queue is empty ");
+			return -1;
+		}
+		else
+		{
+			return arr[front++];
+		}
+	}
+	public int peek()
+	{
+		if(isEmpty())
+		{
+			System.out.println("Queue is empty");
+			return -1;
+		}
+		else
+		{
+			return arr[front];
+		}
+	}
+	
+}
+class QueueProgram  
+{
+	public static void main(String[] args) 
+	{
+		MyQueue mq = new MyQueue(4);	
+		
+		System.out.println("Queue is Empty ? "+mq.isEmpty());
+		
+		mq.enqueue(10);
+		mq.enqueue(20);
+		mq.enqueue(30);
+		mq.enqueue(40);
+		
+		mq.printData();
+		
+		System.out.println(mq.dequeue());
+		
+		mq.printData();
+		
+		System.out.println(mq.peek());
+		
+	}
+}
+
+
+											 DSA:10
+										     --------------
+Binary Tree 
+===========
+Binary tree is a data structure where each node has at most two child. 
+Commenly refers as left child and right child.
+
+Diagram: DSA10.1
+
+Binary Search Tree 
+==================
+In binary search tree our left node must be less then parent and right node must be greater then parent.
+
+Time Complexity : O(n long n)
+
+Inputs : 
+		8 7 12 15 2 5
+
+Diagram: DSA10.2
+
+ex:
+----
+class BST 
+{
+	class Node
+	{
+		int data;
+		Node left;
+		Node right;
+		public Node(int data)
+		{
+			this.data=data;
+		}
+	}
+	Node root;
+	public void insert(int data)
+	{
+		root = insertRec(root,data);
+	}
+	public Node insertRec(Node root,int data)
+	{
+		if(root==null)
+			root = new Node(data);
+		else if(data < root.data)
+			root.left = insertRec(root.left,data);
+		else if(data > root.data)
+			root.right = insertRec(root.right,data);
+		
+		return root;
+	}
+	public void inOrder()
+	{
+		inOrderRec(root);
+	}
+	public void inOrderRec(Node root)
+	{
+		if(root!=null)
+		{
+			inOrderRec(root.left);
+			System.out.print(root.data+" ");
+			inOrderRec(root.right);
+		}
+	}
+	
+}
+class BinarySearchTree
+{
+	public static void main(String[] args) 
+	{
+		BST bst = new BST();
+		bst.insert(8);
+		bst.insert(7);
+		bst.insert(12);
+		bst.insert(15);
+		bst.insert(2);
+		bst.insert(5);
+		
+		bst.inOrder();
+	}
+}
+
+
+Note:
+----
+	We have three types of Tree traverser's.
+	ex:
+		1) In Order  - left , parent , right 
+
+		2) Pre Order - parent ,left, right
+
+		3) Post Order - left , right , parent 		
+
+ex:
+---
+class BST 
+{
+	class Node
+	{
+		int data;
+		Node left;
+		Node right;
+		public Node(int data)
+		{
+			this.data=data;
+		}
+	}
+	Node root;
+	public void insert(int data)
+	{
+		root = insertRec(root,data);
+	}
+	public Node insertRec(Node root,int data)
+	{
+		if(root==null)
+			root = new Node(data);
+		else if(data < root.data)
+			root.left = insertRec(root.left,data);
+		else if(data > root.data)
+			root.right = insertRec(root.right,data);
+		
+		return root;
+	}
+	public void preOrder()
+	{
+		preOrderRec(root);
+	}
+	public void preOrderRec(Node root)
+	{
+		if(root!=null)
+		{
+			System.out.print(root.data+" ");
+			preOrderRec(root.left);
+			preOrderRec(root.right);
+		}
+	}
+	
+}
+class BinarySearchTree
+{
+	public static void main(String[] args) 
+	{
+		BST bst = new BST();
+		bst.insert(8);
+		bst.insert(7);
+		bst.insert(12);
+		bst.insert(15);
+		bst.insert(2);
+		bst.insert(5);
+		
+		bst.preOrder();
+	}
+}
+
+
+Search method in LinkedList 
+===========================
+class LinkedList
+{
+	class Node
+	{
+		int data;
+		Node next;
+		public Node(int data)
+		{
+			this.data=data;
+			this.next=null;
+		}
+	}
+	
+	Node head;
+	public void add(int data)
+	{
+		Node newNode = new Node(data);
+		
+		if(head==null)
+		{
+			head=newNode;
+		}
+		else
+		{
+			Node current=head;
+			while(current.next!=null)
+			{
+				current = current.next;
+			}
+			current.next=newNode;
+		}
+	}
+	public void printData()
+	{
+		Node current = head;
+		while(current!=null)
+		{
+			System.out.print(current.data+" ");
+			current = current.next;
+		}
+	}
+	public boolean search(int key)
+	{
+		Node current = head;
+		while(current!=null)
+		{
+			if(current.data==key)
+			{
+				return true;
+			}
+			current = current.next;
+		}
+		return false;
+	}
+}
+class SingularLinkedList 
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add(5);
+		ll.add(7);
+		ll.add(9); 
+		
+		ll.printData();
+		
+		System.out.println();
+		System.out.println("Element Found : "+ll.search(7));
+	}
+}
+
+delete method in LinkedList 
+============================
+Diagram: DSA10.3
+
+class LinkedList
+{
+	class Node
+	{
+		int data;
+		Node next;
+		public Node(int data)
+		{
+			this.data=data;
+			this.next=null;
+		}
+	}
+	
+	Node head;
+	public void add(int data)
+	{
+		Node newNode = new Node(data);
+		
+		if(head==null)
+		{
+			head=newNode;
+		}
+		else
+		{
+			Node current=head;
+			while(current.next!=null)
+			{
+				current = current.next;
+			}
+			current.next=newNode;
+		}
+	}
+	public void printData()
+	{
+		Node current = head;
+		while(current!=null)
+		{
+			System.out.print(current.data+" ");
+			current = current.next;
+		}
+	}
+	public boolean search(int key)
+	{
+		Node current = head;
+		while(current!=null)
+		{
+			if(current.data==key)
+			{
+				return true;
+			}
+			current = current.next;
+		}
+		return false;
+	}
+	public void delete(int key)
+	{
+		if(head.data==key)
+		{
+			head = head.next;
+		}
+		else
+		{
+			Node current = head;
+			while(current != null)
+			{
+				if(current.next!=null && current.next.data == key)
+				{
+					current.next = current.next.next;
+				}
+				current = current.next;
+			}
+		}
+	}
+}
+class SingularLinkedList 
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add(5);
+		ll.add(7);
+		ll.add(9); 
+		
+		ll.printData();
+		
+		System.out.println();
+		System.out.println("Element Found : "+ll.search(7));
+		
+		ll.delete(7);
+		
+		ll.printData();
+	}
+}
+
+
+
+
+											 DSA:11
+										     --------------
+Deleting the nodes from BST
+===========================
+Diagram: DSA11.1
+
+
+class BST 
+{
+	class Node
+	{
+		int data;
+		Node left;
+		Node right;
+		public Node(int data)
+		{
+			this.data=data;
+		}
+	}
+	Node root;
+	public void insert(int data)
+	{
+		root = insertRec(root,data);
+	}
+	public Node insertRec(Node root,int data)
+	{
+		if(root==null)
+			root = new Node(data);
+		else if(data < root.data)
+			root.left = insertRec(root.left,data);
+		else if(data > root.data)
+			root.right = insertRec(root.right,data);
+		
+		return root;
+	}
+	public void inOrder()
+	{
+		inOrderRec(root);
+	}
+	public void inOrderRec(Node root)
+	{
+		if(root!=null)
+		{
+			inOrderRec(root.left);
+			System.out.print(root.data+" ");
+			inOrderRec(root.right);
+		}
+	}
+	public void delete(int key)
+	{
+		root = deleteRec(root,key);
+	}
+	public Node deleteRec(Node root,int key)
+	{
+		if(root==null)
+			return null;
+	
+		if(root.data < key)
+			root.right = deleteRec(root.right,key);
+		else if(root.data>key)
+			root.left = deleteRec(root.left,key);
+		else
+		{
+			if(root.left!=null && root.right!=null)
+			{
+				int val = findMax(root.left,Integer.MIN_VALUE);
+				root.data = val;
+				root.left = deleteRec(root.left,val);
+				return root;
+			}
+			else if(root.left!=null)
+				return root.left;
+			else if(root.right!=null)
+				return root.right;
+			else
+				return null;
+		}
+		
+		return root;
+	}
+	public int findMax(Node root,int max)
+	{
+		if(root!=null)
+		{
+			max = Math.max(root.data,max);
+			root = root.right;
+		}
+		return max;
+	}
+	
+}
+class BinarySearchTree
+{
+	public static void main(String[] args) 
+	{
+		BST bst = new BST();
+		bst.insert(8);
+		bst.insert(7);
+		bst.insert(12);
+		bst.insert(15);
+		bst.insert(2);
+		bst.insert(5);
+		
+		bst.inOrder();
+		
+		System.out.println();
+		bst.delete(7);
+		
+		bst.inOrder();
+	}
+}
+
+
+
+Program:
+-------
+Q) You have to find the sum of reverse of two given number and print the reverse of it.
+
+https://www.hackerrank.com/contests/hack-the-code/challenges/reverse-number
+
+
+import java.util.Scanner;
+class ReverseNumber
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		int size = sc.nextInt();
+		sc.nextLine();
+		for(int i=1;i<=size;i++)
+		{
+			String[] sarr = sc.nextLine().split(" ");
+			int a = Integer.parseInt(sarr[0]);
+			int b = Integer.parseInt(sarr[1]);
+			a = reverse(a);
+			b = reverse(b); 
+			int sum = a+b;
+			sum = reverse(sum);
+			System.out.println(sum);
+		}
+	}
+	public static int reverse(int n)
+	{
+		int rem, rev=0;
+		while(n>0)
+		{
+			rem = n %10;
+			rev = rev * 10 + rem;
+			n = n /10;
+		}
+		return rev;
+	}
+}
+
+
+
+											 DSA:12
+										     --------------
+
+PriorityQueue 
+=============
+It is a special type of queue data structure where each element has priority associate to it and elements are served based on the priority instead of insertion order.
+ex:
+	Severe partient in hospital
+	CPU Scheduling Task
+
+In priority queue element which is having highest priority will be removed first from the queue.
+
+In ascending order priority queue , element with smallest priority given high priority.
+
+In descending order priority queue, element which highest priority given high priority.
+
+Diagram: DSA12.1
+
+Java contains a built-in class called java.util.PriorityQueue.
+
+
+Example1: Min Priority Queue
+-----------------------------
+import java.util.*;
+class Test
+{
+	public static void main(String[] args) 
+	{
+		PriorityQueue<Integer> minPQ = new PriorityQueue<>();
+		
+		minPQ.add(10);
+		minPQ.add(1);
+		minPQ.add(20);
+		minPQ.add(5);
+		
+		System.out.println("Priority Queue : "+minPQ);// [1, 5, 20, 10]
+		
+		while(!minPQ.isEmpty())
+		{
+			System.out.println("Removed :"+minPQ.poll());
+		}
+	}
+}
+
+
+Example2: Max Priority Queue
+-----------------------------
+import java.util.*;
+class Test
+{
+	public static void main(String[] args) 
+	{
+		PriorityQueue<Integer> maxPQ = new PriorityQueue<>(Collections.reverseOrder());
+		
+		maxPQ.add(10);
+		maxPQ.add(1);
+		maxPQ.add(20);
+		maxPQ.add(5);
+		
+		System.out.println("Priority Queue : "+maxPQ);// [1, 5, 20, 10]
+		
+		while(!maxPQ.isEmpty())
+		{
+			System.out.println("Removed :"+maxPQ.poll());
+		}
+	}
+}
+
+Example3: Custom Priority Queue 
+--------------------------------
+
+> Min priority queue
+--------------------
+import java.util.*;
+class Task
+{
+	String name;
+	int priority;
+	public Task(String name,int priority)
+	{
+		this.name=name;
+		this.priority=priority;
+	}
+}
+class Test
+{
+	public static void main(String[] args) 
+	{
+		PriorityQueue<Task> minpq=new PriorityQueue<>(
+			//ascending logic 
+			(t1,t2)-> Integer.compare(t1.priority,t2.priority)
+		);
+		
+		minpq.add(new Task("High Priority",10));
+		minpq.add(new Task("Low Priority",1));
+		minpq.add(new Task("Normal Priority",5));
+		
+		while(!minpq.isEmpty())
+		{
+			Task t= minpq.poll();
+			System.out.println(t.name+" "+t.priority);
+		}
+		
+	}
+}
+
+> Max priority queue 
+-------------------
+import java.util.*;
+class Task
+{
+	String name;
+	int priority;
+	public Task(String name,int priority)
+	{
+		this.name=name;
+		this.priority=priority;
+	}
+}
+class Test
+{
+	public static void main(String[] args) 
+	{
+		PriorityQueue<Task> minpq=new PriorityQueue<>(
+			//descending logic 
+			(t1,t2)-> Integer.compare(t2.priority,t1.priority)
+		);
+		
+		minpq.add(new Task("High Priority",10));
+		minpq.add(new Task("Low Priority",1));
+		minpq.add(new Task("Normal Priority",5));
+		
+		while(!minpq.isEmpty())
+		{
+			Task t= minpq.poll();
+			System.out.println(t.name+" "+t.priority);
+		}
+		
+	}
+}
+
+
+Graphs
+=======
+Graph is a non-linear data structure which consist of vertices and edges.
+
+Vectices : It is a fundamental unit or point in a graph.
+	   It can be labelled or unlabelled.
+	   It is also known as vertex.
+
+Edges:	Connections between the vertices is called edges.
+	It is also known as arc.
+
+Diagram: DSA12.2 
+
+
+Graphs represent many realworld problems.
+
+ex:
+	Example		Use-Case 
+	-------		---------
+	Facebook	Friend Suggestion 
+	Google Maps	Shortest path 
+	Networking	Routing 
+	Compilers 	Depedency graphs
+	and etc.
+
+Types of graphs 
+================
+1) Directed vs Undirected Graph
+--------------------------------
+	Directed :  Edges have directions. 
+	Undirected : Edges do not have directions.
+	Diagram: DSA12.3
+
+2) Weighted vs Unweighted Graph 
+-------------------------------
+	Weighted :  Each edge contains weight (cost ,distance and etc.)
+	Unweighted : Edge does not contain weight
+	Diagram: DSA12.4
+
+3) Cyclic vs Acyclic Graph 
+
+4) Connection vs Disconnect Graph 
+
+
+
+
+											 DSA:13
+										     --------------
+
+3) Cyclic vs Acyclic Graph 
+---------------------------
+	Cyclic : It contains a cycle. (a path that starts and ends with same node)
+	Acyclic : It does not contain cycle.
+	Diagram: DSA13.1
+
+4) Connected vs Disconnected Graph
+--------------------------------
+	Connected : From one node we can visit any node in a graph is called 
+		    connected graph.
+	Disconnected : All nodes are not connected.
+	Diagram : DSA13.2
+
+Representing graph in a memory 
+==============================
+Diagram : DSA13.3
+Diagram : DSA13.4
+
+
+Q) Write a java program to display double array elements using for each loop?
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[][] darr = {{1,2,3},{4,5,6},{7,8,9}};
+		
+		for(int[] sarr : darr)
+		{
+			for(int i : sarr)
+			{
+				System.out.print(i+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+	}
+}
+
+Q) Write a java program to store list in a list?
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<List<Integer>>  mainlist= Arrays.asList(
+									Arrays.asList(1,2,3),
+									Arrays.asList(4,5,6),
+									Arrays.asList(7,8,9)
+								);
+		for(List<Integer> list : mainlist)
+		{
+			for(int i : list)
+			{
+				System.out.print(i+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+		
+	}
+}
+
+Converting a graph into adjacent Matrix using Edges
+====================================================
+
+Example:1 - Directed and Indirected Graph 
+------------------------------------------
+Diagram: DSA13.5
+
+import java.util.*;
+class Graph 
+{
+	int[][] adjMatrix;
+	public Graph(int nodes)
+	{
+		adjMatrix = new int[nodes][nodes];
+	}
+	public void addEdgesInMatrix(int[][] edges,boolean isDirected)
+	{
+		for(int[] edge : edges)
+		{
+			int u = edge[0];
+			int v = edge[1];
+			if(isDirected)
+			{
+				adjMatrix[u][v]=1;
+			}
+			else
+			{
+				adjMatrix[u][v]=1;
+				adjMatrix[v][u]=1;
+			}
+		}
+	}
+	public void printMatrix()
+	{
+		for(int i=0;i<adjMatrix.length;i++)
+		{
+			System.out.print("row "+i+" -> ");
+			for(int j=0;j<adjMatrix[i].length;j++)
+			{
+				System.out.print(adjMatrix[i][j]+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[][] edges = {{0,1},{0,2},{1,3}};
+		int nodes=4;
+		Graph graph = new Graph(nodes);
+		graph.addEdgesInMatrix(edges,true);
+		graph.printMatrix();
+	}
+}
+
+
+Converting a graph into adjacent Matrix with weight using Edges
+===============================================================
+
+Example:1 - Weighted Directed and Indirected Graph 
+----------------------------------------------
+Diagram: DSA13.6
+
+import java.util.*;
+class Graph 
+{
+	int[][] adjMatrix;
+	public Graph(int nodes)
+	{
+		adjMatrix = new int[nodes][nodes];
+	}
+	public void addEdgesInMatrix(int[][] edges,boolean isDirected)
+	{
+		for(int[] edge : edges)
+		{
+			int u = edge[0];
+			int v = edge[1];
+			int w = edge[2];
+			if(isDirected)
+			{
+				adjMatrix[u][v]=w;
+			}
+			else
+			{
+				adjMatrix[u][v]=w;
+				adjMatrix[v][u]=w;
+			}
+		}
+	}
+	public void printMatrix()
+	{
+		for(int i=0;i<adjMatrix.length;i++)
+		{
+			System.out.print("row "+i+" -> ");
+			for(int j=0;j<adjMatrix[i].length;j++)
+			{
+				System.out.print(adjMatrix[i][j]+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[][] edges = {{0,1,10},{0,2,20},{1,3,30}};
+		int nodes=4;
+		Graph graph = new Graph(nodes);
+		graph.addEdgesInMatrix(edges,true);
+		graph.printMatrix();
+	}
+}
+
+
+
+

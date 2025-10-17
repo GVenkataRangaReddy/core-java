@@ -1,0 +1,4210 @@
+Generics 
+=========
+Arrays are typesafe.
+It means we can give guarantee that what type of elements are present in array.
+ex:
+	int[] arr = new int[3];
+	arr[0]=10;
+	arr[1]=20;
+	arr[2]=30;
+
+If requirement is there to store String values then it is recommanded to use String array.
+ex:
+	String[] s = new String[3];
+	s[0]="Hi";
+	s[1]="Hello";
+	s[2]=10;     // invalid
+
+At the time of retrieving the data from array we don't need to perform typecasting.
+
+ex:
+	String[] s = new String[3];
+	s[0]="Hi";
+	s[1]="Hello";
+	-
+	-
+	String val1 = s[0];
+
+Collections 
+-----------
+Collections are not typesafe.
+It means we can't give guarantee that what type of elements are present in Collections.
+
+If requirement is there to store String values then it is never recommanded to use ArrayList class because we won't get any compile time error or runtime error but sometimes our program get failured.
+
+ex:
+	ArrayList al = new ArrayList();
+	al.add("Hi");
+	al.add("Hello");
+	al.add(10);  
+
+At the time of retrieving the data compulsary we need to perform typecasting.
+
+ex:
+	ArrayList al = new ArrayList();
+	al.add("Hi");
+	al.add("Hello");
+	al.add(10); 
+	-
+	-
+	String val1 = (String)al.get(0);
+	
+To overcome this limitation Sun Micro System introduced Generics concept in 1.5 version.
+
+The main objective of generics are=
+
+1) To make Collections as typesafe.
+
+2) To avoid typecasting problem. 
+
+
+
+java.util package
+=================
+
+Q) What is the difference between Arrays and Collections?
+
+Arrays						Collections
+-------------					------------
+It is a collection of homogeneous data 		It is a collection of homogeneous and 
+elements.					hetrogeneous data elements.
+
+It is fixed in size.				It is growable in nature.
+
+Performance point of view arrays are		Memory point of view Collections are  
+recommanded to use.				recommanded to use.
+
+It holds primitive types and object types.	It holds only object types.
+
+Arrays are not implemented based on data 	Collections are implemented based on data 
+structure concept.Hence we can't expect 	structure concept.Hence we can expect ready
+any readymade methods.				made methods.
+
+
+Collection Framework 
+====================
+Collection framework defines several classes and interfaces to represent group of objects in a single entity.
+ex:
+		Java			C++
+		----			-----
+		Collections		Containers
+		Collection Framework	STL (Standard Template Library)
+
+
+
+Key Differences
+----------------------------------------------------------------------------------------------------------------------------------------------
+Aspect			Collection (Interface)					Collections (Class)
+
+Type			Interface						Utility Class (final)
+
+Part of Framework	Root of collection hierarchy                            Helper class for operations
+
+Contains		Method definitions for data structure 
+			operations (add, remove, size, iterator, etc.)		Static utility methods (sort, reverse, shuffle, etc.)
+
+Example			Collection<String> list = new ArrayList<>();		Collections.sort(list);
+
+
+										class:44
+									      -------------
+Collection 
+==========
+Collection is an interface which is present in java.util package.
+
+It is a root interface for entire Collection Framework.
+
+If we want to represent group of individual objects in a single entity then we need to use Collection.
+
+Collection interface contains some common methods which are available for entire Collection objects.
+
+ex:
+	cmd>  javap  java.util.Collection 
+
+Methods
+--------
+  public abstract int size();
+  public abstract boolean isEmpty();
+  public abstract boolean contains(java.lang.Object);
+  public abstract java.util.Iterator<E> iterator();
+  public abstract java.lang.Object[] toArray();
+  public abstract <T> T[] toArray(T[]);
+  public default <T> T[] toArray(java.util.function.IntFunction<T[]>);
+  public abstract boolean add(E);
+  public abstract boolean remove(java.lang.Object);
+  public abstract boolean containsAll(java.util.Collection<?>);
+  public abstract boolean addAll(java.util.Collection<? extends E>);
+  public abstract boolean removeAll(java.util.Collection<?>);
+  public default boolean removeIf(java.util.function.Predicate<? super E>);
+  public abstract boolean retainAll(java.util.Collection<?>);
+  public abstract void clear();
+  public abstract boolean equals(java.lang.Object);
+  and etc.
+
+List 
+=====
+It is a child interface of Collection interface.
+
+If we want to represent group of individual objects in a single entity where duplicates are allowed and order is preserved then we need to use List interface.
+
+Diagram: class44.1
+
+ArrayList 
+----------
+The underlying data structure is resizable array or growable array.
+
+Duplicate objects are allowed.
+
+Insertion order is preserved.
+
+Hetrogenous objects are allowed.
+
+Null insertion is possible.
+
+It implements List, Serializable, Cloneable and RandomAccess interfaces.
+
+
+add(element)
+add(index,ele)//adding element at specific index
+set(index,ele)// replacing element at specific index
+addAll(Other list)
+addFirst();	// for LinkedList
+addLast();	// for LinkedList
+clear();
+al.ensureCapacity(16);
+al.containsAll(al1);
+al.get(5);
+al.getFirst();  // for LinkedList
+al.getLast();	// for LinkedList
+al.indexOf("Sachin"));
+al.lastIndexOf(75);
+
+
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		al.add("one");
+		al.add("two");
+		al.add("three");
+		System.out.println(al); // [one,two,three]
+		
+		al.add("one");
+		System.out.println(al); // [one,two,three,one]
+		
+		al.add(10);
+		System.out.println(al); // [one,two,three,one,10]
+		
+		al.add(null);
+		System.out.println(al); // [one,two,three,one,10,null]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList<String> al = new ArrayList<String>();
+		al.add("one");
+		al.add("two");
+		al.add("three");
+		System.out.println(al); // [one,two,three]
+		
+		al.add("one");
+		System.out.println(al); // [one,two,three,one]
+		
+		al.add(null);
+		System.out.println(al); // [one,two,three,one,null]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList<String> al = new ArrayList<String>();
+		al.add("one");
+		al.add("two");
+		al.add("three");
+		System.out.println(al); // [one,two,three]
+		
+		System.out.println(al.isEmpty()); // false 
+		
+		al.add(1,"gogo");
+		System.out.println(al); // [one,gogo,two,three]
+		
+		al.remove("gogo");
+		System.out.println(al); // [one,two,three]
+		
+		al.clear();
+		System.out.println(al);// []
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList<String> al = new ArrayList<String>();
+		al.add("one");
+		al.add("two");
+		al.add("three");
+		System.out.println(al); // [one,two,three]
+		
+		al.set(1,"Ten");
+		System.out.println(al); // [one,Ten,three]
+
+		for(int i=0;i<al.size();i++)
+		{
+			System.out.println(al.get(i));
+		}
+		
+	}
+}
+
+ex:
+--
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = new ArrayList<Integer>();
+		list.add(10);
+		list.add(2);
+		list.add(5);
+		System.out.println(list); //[10,2,5]
+		
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,9,1,3,5);
+		System.out.println(list); //[6, 9, 1, 3, 5]	
+	}
+}
+
+ex:
+--
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = Arrays.asList(9,1,5,2,7);
+		System.out.println(list); //[9,1,5,2,7]	
+	}
+}
+
+Q) Write a java program to store student details in ArrayList and display it?
+
+import java.util.*;
+class Student
+{
+	private int studId;
+	private String studName;
+	private double studFee;
+	
+	Student(int studId,String studName,double studFee)
+	{
+		this.studId=studId;
+		this.studName=studName;
+		this.studFee=studFee;
+	}
+	
+	public String toString()
+	{
+		return studId+" "+studName+" "+studFee;
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList<Student> al = new ArrayList<Student>();
+		al.add(new Student(101,"raja",10000d));
+		al.add(new Student(102,"ravi",20000d));
+		al.add(new Student(103,"ramana",30000d));
+		al.add(new Student(104,"rakesh",40000d));
+		
+		for(int i=0;i<al.size();i++)
+		{
+			System.out.println(al.get(i));
+		}
+	}
+}
+
+
+Q) Write a java program to display intersect elements?
+
+input:
+	html  java  spring   css   bootstrap 
+	css   python html    bootstrap  django 
+
+output:
+	html  css  bootstrap 
+
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList<String> list1 = new ArrayList<String>();
+		list1.add("html");
+		list1.add("java");
+		list1.add("spring");
+		list1.add("css");
+		list1.add("bootstrap");
+		
+		ArrayList<String> list2 = new ArrayList<String>();
+		list2.add("css");
+		list2.add("python");
+		list2.add("html");
+		list2.add("bootstrap");
+		list2.add("django"); 
+		
+		list1.retainAll(list2);
+		System.out.println(list1);
+	}
+}
+
+
+LinkedList 
+------------
+The underlying data structure is double LinkedList.
+
+Duplicate objects are allowed.
+
+Insertion order is preserved.
+
+Hetrogeneous objects are allowed.
+
+Null insertion is possible.
+
+It implements List, Serializable, Cloneable and Deque interface.
+
+LinkedList class contains following methods.
+ex:
+	public E getFirst();
+  	public E getLast();
+  	public E removeFirst();
+  	public E removeLast();
+  	public void addFirst(E);
+  	public void addLast(E);
+	
+ll.offer(1000) // Adds element to the last (tail) of the LL
+ll.offerFirst(2000)// Adds element to the first of the LL
+ll.offerLast(5000)// Adds element to the last of the LL
+ll.peek()// returns the head(first) of the LL
+ll.peekFirst()//the first element of this list, or null if this list is empty
+ll.peekLast()//the last element of this list, or null if this list is empty
+ll.poll()// Retrieves and removes the head (first element) of this list.
+ll.pollFirst()// Retrieves and removes the first element of this list,
+ll.pollLast()// Retrieves and removes the last element of this list
+ll.pop()// removes and returns the first element of this list
+ll.push(7000); // Pushes an element onto the stack represented by this list. 
+
+
+
+
+ex:
+----
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList ll = new LinkedList();
+		ll.add("one");
+		ll.add("two");
+		ll.add("three");
+		System.out.println(ll); // [one,two,three]
+		
+		ll.add("one");
+		System.out.println(ll); // [one,two,three,one]
+
+		ll.add(10);
+		System.out.println(ll); // [one,two,three,one,10]
+		
+		ll.add(null);
+		System.out.println(ll); // [one,two,three,one,10,null]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList<String> ll = new LinkedList<String>();
+		ll.add("one");
+		ll.add("two");
+		ll.add("three");
+		System.out.println(ll); // [one,two,three]
+		
+		ll.add("one");
+		System.out.println(ll); // [one,two,three,one]
+		
+		ll.add(null);
+		System.out.println(ll); // [one,two,three,one,null]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList<String> ll = new LinkedList<String>();
+		ll.add("one");
+		ll.add("two");
+		ll.add("three");
+		System.out.println(ll); // [one,two,three]
+		
+		ll.addFirst("gogo");
+		ll.addLast("jojo");
+		System.out.println(ll); // [gogo,one,two,three,jojo]
+		
+		System.out.println(ll.getFirst());// gogo 
+		System.out.println(ll.getLast()); // jojo
+		
+		ll.removeFirst();
+		ll.removeLast();
+		System.out.println(ll); // [one,two,three]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LinkedList<String> ll1 = new LinkedList<String>();
+		ll1.add("one");
+		ll1.add("two");
+		ll1.add("three");
+		System.out.println(ll1); // [one,two,three]
+		
+		
+		LinkedList<String> ll2 = new LinkedList<String>();
+		ll2.add("raja");
+		System.out.println(ll2); // [raja]
+		
+		ll2.addAll(ll1);
+		System.out.println(ll2); // [raja,one,two,three]
+		
+		System.out.println(ll2.containsAll(ll1)); // true 
+		
+		ll2.removeAll(ll1);
+		System.out.println(ll2); //[raja]
+		
+		
+	}
+}
+
+Q) What is difference between ArrayList and LinkedList ?
+
+ArrayList					LinkedList 
+---------					-----------
+The underlying data structure is resizable 	The underlying data structure is doubly 
+array or growable array.			LinkedList.
+
+It is best of storing and retrieving the 	It is best for manipulating the elements.
+elements.
+
+Memory location of ArrayList elements 		Memory location of LinkedList elements 
+is contiguous.					is not contiguous.
+
+When ArrayList is initialized a default		There is no case of default capacity.
+capacity 10 assigned to it.
+
+
+Vector 
+------------
+The underlying data structure is resizable array or growable array.
+
+Duplicate objects are allowed.
+
+Insertion order is preserved.
+
+Hetrogeneous objects are allowed.
+
+Null insertion is possible.
+
+Vector is synchronized. At a time only one thread is allowed to execute.Hence Vector is thread safe.
+
+Vector class contains following methods.
+ex:
+	public synchronized void addElement(E);
+	public synchronized E firstElement();
+  	public synchronized E lastElement();
+	public synchronized void removeElementAt(int);
+	public synchronized void removeAllElements();
+	and etc.
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Vector v = new Vector();
+		System.out.println(v.capacity()); 
+		
+		for(int i=1;i<=10;i++)
+		{
+			v.addElement(i);
+		}
+		System.out.println(v); // [1,2,3,4,5,6,7,8,9,10]
+		
+		System.out.println(v.firstElement());// 1 
+		System.out.println(v.lastElement()); // 10
+		
+		v.removeElementAt(4); 
+		System.out.println(v); // [1,2,3,4,6,7,8,9,10]
+		
+		v.removeAllElements();
+		System.out.println(v); // []
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Vector v = new Vector();
+		System.out.println(v.capacity()); 
+		
+		for(int i=1;i<=10;i++)
+		{
+			v.add(i);
+		}
+		System.out.println(v); // [1,2,3,4,5,6,7,8,9,10]
+		
+		System.out.println(v.get(0));// 1 
+		System.out.println(v.get(v.size()-1)); // 10
+		
+		v.remove(4); 
+		System.out.println(v); // [1,2,3,4,6,7,8,9,10]
+		
+		v.clear();
+		System.out.println(v); // []
+	}
+}
+
+Q) What is the difference between ArrayList and Vector?
+
+ArrayList					Vector 
+--------					--------
+It is a non-legacy class.			It is a lagacy class.
+
+It is introduced in 1.2 version.		It is introduced in 1.0 version.
+
+Methods are not synchronized.			Methods are synchronized.
+
+Multiple threads are allowed to execute.	At a time only one thread is allowed to 
+Hence ArrayList is not thread safe.		execute.Hence Vector is thread safe.
+
+There is no waiting time of a threads		Waiting time of a thread will increase  
+effectively performance is high.		effectively performance is low.
+
+
+
+											class:45
+										      ------------
+Interview Questions 
+===================
+Q) Write a java program to sort the string?
+
+input:
+	bat elephant apple cat  dog
+
+output:
+	apple bat cat dog elephant 
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		String str="bat elephant apple cat dog";
+		
+		String[] sarr = str.split(" ");
+		
+		List<String> list = Arrays.asList(sarr);
+		 
+		Collections.sort(list);
+		
+		for(String s: list)
+		{
+			System.out.print(s+" ");
+		}
+	}
+}
+
+Q) Write a java program to reverse the list?
+
+input:
+	this is java class 
+
+output:
+	class java is this 
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+	
+		List<String> list = Arrays.asList("this","is","java","class");
+		
+		Collections.reverse(list);
+		
+		for(String s: list)
+		{
+			System.out.print(s+" ");
+		}
+	}
+}
+
+Q) Write a java program to make list as synchronized?
+
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+	
+		List<String> list = Arrays.asList("this","is","java","class");
+		
+		List<String> newList = Collections.synchronizedList(list);
+		
+		for(String s: newList)
+		{
+			System.out.print(s+" ");
+		}
+	}
+}
+
+
+Stack 
+=====
+It is a child class of Vector class.
+
+If we depend upon Last In First Out order(LIFO) then we need to use Stack.
+
+constructor
+---------
+	Stack s = new Stack();
+
+Methods
+-------
+1) push(E)
+   ------
+	It is used to push the element to stack.
+
+2) pop()
+   -----
+	It is used to pop the element from stack.
+
+3) peek()
+   -----
+	It returns toppest element from stack without removal.
+
+4) isEmpty()
+   --------
+	It is used to check stack is empty or not.
+
+5) search(E)
+----------
+	It returns offset value if element is found otherwise it will return -1.
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		Stack<String> s = new Stack<String>();
+		s.push("A");
+		s.push("B");
+		s.push("C");
+		System.out.println(s); // [A,B,C]
+		
+		System.out.println(s.isEmpty()); // false 
+		
+		s.pop();
+		System.out.println(s); // [A,B]
+		
+		System.out.println(s.peek());// B 
+		
+		System.out.println(s.search("Z")); // -1
+		
+		System.out.println(s.search("A")); // 2 
+		
+	}
+}
+
+Q) Write a java program to check given string is balanced or not?
+
+input:
+	{[()]}
+
+output:
+	It is a balanced string 
+
+
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		String str="{[()]}";
+		if(isBalanced(str.toCharArray()))
+			System.out.println("It is a balanced string");
+		else
+			System.out.println("It is not a balanced string");
+	}
+	//callie method 
+	public static boolean isBalanced(char[] carr)
+	{
+		Stack<Character> s = new Stack<Character>();
+		
+		for(char ch : carr)
+		{
+			if(ch=='{' || ch=='[' || ch=='(')
+			{
+				s.push(ch);
+			}
+			else if(ch==')' && !s.isEmpty() && s.peek()=='(')
+			{
+				s.pop();
+			}
+			else if(ch==']' && !s.isEmpty() && s.peek()=='[')
+			{
+				s.pop();
+			}
+			else if(ch=='}' && !s.isEmpty() && s.peek()=='{')
+			{
+				s.pop();
+			}
+			else
+			{
+				return false;
+			}
+		}
+		return s.isEmpty();
+	}
+}
+
+
+Set 
+===
+It is a child interface of Collection interface.
+
+If we want to represent group of individual objects in a single entity where duplicate objects are not allowed and order is not preserved then we need to use Set interface.
+
+Diagram: class45.1
+
+
+
+HashSet 
+----------
+The underlying data structure is Hashtable.
+
+Duplicate objects are not allowed.
+
+Insertion order is not preserved because it takes hash code of an object.
+
+Hetrogenoeus objects are allowed.
+
+Null insertion is possible.
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		HashSet hs = new HashSet();
+		hs.add("one");
+		hs.add("nine");
+		hs.add("six");
+		hs.add("two");
+		System.out.println(hs); // [nine, six, one, two]
+		
+		hs.add("one");
+		System.out.println(hs); // [nine, six, one, two]
+		
+		hs.add(10);
+		System.out.println(hs); // [nine, six, one, 10, two]
+		
+		hs.add(null);
+		System.out.println(hs); // [null, nine, six, one, 10, two]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		HashSet<String> hs = new HashSet<String>();
+		hs.add("one");
+		hs.add("nine");
+		hs.add("six");
+		hs.add("two");
+		System.out.println(hs); // [nine, six, one, two]
+		
+		hs.add("one");
+		System.out.println(hs); // [nine, six, one, two];
+		
+		hs.add(null);
+		System.out.println(hs); // [null, nine, six, one, two]
+	}
+}
+
+
+LinkedHashSet 
+==============
+It is a child class of HashSet class.
+
+LinkedHashSet is exactly same as HashSet class with following differences.
+
+HashSet						LinkedHashSet 
+-----------					--------------
+The underlying data structure is Hashtable.	The underlying data structure is Hashtable 
+						and LinkedList.
+
+Insertion order is not preserved.		Insertion order is preserved.
+
+It is introduced in 1.2 version.		It is introduced in 1.4 version.
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		LinkedHashSet lhs = new LinkedHashSet();
+		lhs.add("one");
+		lhs.add("nine");
+		lhs.add("six");
+		lhs.add("two");
+		System.out.println(lhs); // [one,nine,six,two]
+		
+		lhs.add("one");
+		System.out.println(lhs); // [one,nine,six,two]
+		
+		lhs.add(10);
+		System.out.println(lhs); // [one,nine,six,two,10]
+		
+		lhs.add(null);
+		System.out.println(lhs); // [one,nine,six,two,10,null]
+	}
+}
+
+
+Interview Question 
+-------------------
+
+Q) Write a java program to display unique/distinct elements from given array?
+
+input:
+	1 2 2 3 3 3 4 4 4 4
+
+output:
+	1 2 3 4
+
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={1,2,2,3,3,3,4,4,4,4};
+		
+		Set<Integer> set = new LinkedHashSet<Integer>();
+		
+		//for each loop
+		for(int i: arr)
+		{
+			set.add(i);
+		}
+		
+		//print the elements
+		for(int i : set)
+		{
+			System.out.print(i+" ");
+		}
+	}
+}
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		Set<Integer> set = Set.of(7,1,3,9,4);
+		
+		//print the elements
+		for(int i : set)
+		{
+			System.out.print(i+" ");
+		}
+	}
+}
+
+TreeSet 
+=========
+The underlying data structure is Balanced Tree.
+
+Duplicate objects are not allowed.
+
+Insertion order is not preserved because it takes sorting order of a hashcode.
+
+Hetrogeneous objects are not allowed . If we insert then we will get ClassCastException.
+
+Null insertion is not possible . If we insert then we will get NullPointerException.
+
+ex:
+--
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		TreeSet ts = new TreeSet();
+		ts.add(5).hashCode();
+		ts.add(1);
+		ts.add(7);
+		ts.add(10);
+		System.out.println(ts); // [1,5,7,10]
+		
+		ts.add(1);
+		System.out.println(ts); // [1,5,7,10]
+		
+		//ts.add("hi");
+		//System.out.println(ts); // R.E ClassCastException
+		
+		//ts.add(null);
+		//System.out.println(ts); // R.E NullPointerException
+	}
+}
+
+**
+import java.util.TreeSet;
+
+public class TreeSetCode1 {
+
+	public static void main(String[] args) {
+		TreeSet ts = new TreeSet();
+		
+		ts.add(100);
+		ts.add(50);
+		ts.add(150);
+		ts.add(25);
+		ts.add(75);
+		ts.add(125);
+		ts.add(175);
+		
+		System.out.println(ts);
+		
+		
+		System.out.println(ts.first());
+		System.out.println(ts.last());
+
+		System.out.println(ts.floor(110));
+		System.out.println(ts.ceiling(52));
+		
+		
+		System.out.println(ts.lower(75));
+		System.out.println(ts.higher(100));
+		
+		System.out.println(ts.headSet(100)); // [25, 50, 75]  (all < 100)
+		System.out.println(ts.headSet(100, true));  // [25, 50, 75, 100]  (includes 100)
+		
+		System.out.println(ts.headSet(100, false));  // [25, 50, 75]  (same as headSet(100))	
+		System.out.println(ts.tailSet(100));  // [100, 125, 150, 175]  (all >= 100)
+		System.out.println(ts.tailSet(100, true));  // [100, 125, 150, 175]  (includes 100)
+
+		System.out.println(ts.tailSet(100, false));  // [125, 150, 175]  (excludes 100)
+		System.out.println(ts.subSet(50, 150));  // [50, 75, 100, 125]  (includes 50, excludes 150)
+		System.out.println(ts.subSet(50, true, 150, true));  // [50, 75, 100, 125, 150]  (includes both 50 and 150)
+
+		System.out.println(ts.subSet(50, false, 150, false));  // [75, 100, 125]  (excludes both 50 and 150)
+
+		System.out.println(ts.subSet(50, false, 150, true));  // [75, 100, 125, 150]  (excludes 50, includes 150)
+		System.out.println(ts.subSet(50, true, 150, false));  // [50, 75, 100, 125]  (includes 50, excludes 150)
+	}
+}
+
+
+
+Q) What is the difference between Comparable and Comparator interface?
+
+Comparable 
+==========
+Comparable is an interface which is present in java.lang package.
+
+Comparable interface contains only one method i.e compareTo() method.
+
+ex:
+		obj1.compareTo(obj2)
+
+		It returns -ve if obj1 comes before obj2
+		It returns +ve if obj1 comes after obj2
+		It return 0 if both objects are same 
+
+If we dependent upon default natural sorting order then we need to use Comparable interface.
+
+ex:
+---
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		System.out.println("A".compareTo("Z")); // 	-25
+		
+		System.out.println("Z".compareTo("A")); // 25
+		
+		System.out.println("K".compareTo("K")); // 0 
+	}
+}
+
+Comparator
+===========
+Comparator interface present in java.util package.
+
+Comparator interface contains following two methods i.e compare() and equals() method.
+
+ex:
+	public int compare(Object obj1,Object obj2)
+
+		It returns +ve if obj1 comes before obj2
+		It returns -ve if obj1 comes after obj2
+		It return 0 if both objects are same
+
+Implementation of equals() method is optional because that method is present in Object class which is available to the class through inheritance.
+
+Implementation of compare() method is mandatory.
+
+If we depend upon customized sorting order then we need to use Comparator interface.
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		TreeSet<Integer> ts = new TreeSet<Integer>(new MyComparator());
+		ts.add(5);
+		ts.add(1);
+		ts.add(7);
+		ts.add(10);
+		System.out.println(ts); // [10, 7, 5, 1]
+	}
+}
+class MyComparator implements Comparator 
+{
+	public int compare(Object obj1,Object obj2)
+	{
+		Integer i1 = (Integer)obj1;
+		Integer i2 = (Integer)obj2;
+		if(i1<i2)
+			return 1;
+		if(i1>i2)
+			return -1;
+		else
+			return 0;
+	}
+}
+
+
+ex:
+---
+import java.util.*;
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		TreeSet<Integer> ts = new TreeSet<Integer>(new MyComparator());
+		ts.add(5);
+		ts.add(1);
+		ts.add(7);
+		ts.add(10);
+		System.out.println(ts); // [1, 5, 7, 10]
+	}
+}
+class MyComparator implements Comparator 
+{
+	public int compare(Object obj1,Object obj2)
+	{
+		Integer i1 = (Integer)obj1;
+		Integer i2 = (Integer)obj2;
+		if(i1<i2)
+			return -1;
+		if(i1>i2)
+			return 1;
+		else
+			return 0;
+	}
+}
+
+
+											class:46
+										    ---------------
+Q) Java program to display number of unique pairs
+
+Inputs:
+
+	5
+	john tom
+	john marry
+	john tom
+	marry anna
+	marry anna 	
+
+output:
+	1
+	2
+	2
+	3
+	3
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt(); // 5 
+		
+		sc.nextLine();
+		
+		Set<String> pairSet = new LinkedHashSet<String>();
+		List<Integer> result = new ArrayList<Integer>();
+		
+		for(int i=1;i<=n;i++)
+		{
+			String pair = sc.nextLine().trim();	
+			pairSet.add(pair);
+			result.add(pairSet.size());
+		}
+		//print the list 
+		for(int i : result)
+		{
+			System.out.println(i);
+		}
+	}
+}
+
+Map 
+=====
+It is not a child interface of Collection interface.
+
+If we want to represent group of individual objects in key and value pair then we need to use Map interface. 
+
+Key can't be duplicate but value can be duplicate.
+
+Both key and value must be objects.
+
+Each key and value pair is known as one entry.
+
+Diagram: class46.1
+
+
+HashMap
+--------
+The underlying data structure is Hashtable.
+
+Key can't be duplicate but value can be duplicate.
+
+Insertion order is not preserved because it takes hashcode of the key.
+
+Hetrogeneous objects are allowed for both key and value.
+
+Null insertion is possible for both key and value.
+
+ex:
+----
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		HashMap hm = new HashMap();
+		hm.put("one","raja");
+		hm.put("ten","jose");
+		hm.put("six","nelson");
+		hm.put("five","kelvin");
+		System.out.println(hm); // {six=nelson, one=raja, ten=jose, five=kelvin}
+		
+		hm.put("one","gogo");
+		System.out.println(hm); // {six=nelson, one=gogo, ten=jose, five=kelvin}
+		
+		hm.put(1,100);
+		System.out.println(hm); // {1=100, six=nelson, one=gogo, ten=jose, five=kelvin}
+		
+		hm.put(null,null);
+System.out.println(hm); // {null=null, 1=100, six=nelson, one=gogo, ten=jose, five=kelvin}
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		HashMap<String,String> hm = new HashMap<String,String>();
+		hm.put("one","raja");
+		hm.put("ten","jose");
+		hm.put("six","nelson");
+		hm.put("five","kelvin");
+		System.out.println(hm); // {six=nelson, one=raja, ten=jose, five=kelvin}
+		
+		hm.put("one","gogo");
+		System.out.println(hm); // {six=nelson, one=gogo, ten=jose, five=kelvin}
+		
+		hm.put(null,null);
+		System.out.println(hm); // {null=null, six=nelson, one=gogo, ten=jose, five=kelvin}
+	}
+}
+
+
+LinkedHashMap 
+===============
+It is a child class of HashMap class.
+
+LinkedHashMap is exactly same as HashMap class with following differences.
+
+HashMap						LinkedHashMap 
+-----------					--------------
+The underlying data structure is Hashtable.	The underlying data structure is 
+						Hashtable and LinkedList.
+
+Insertion order is not preserved.		Insertion order is preseved.
+
+Introduced in 1.2 version.			Introduced in 1.4 version.
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LinkedHashMap lhm = new LinkedHashMap();
+		lhm.put("one","raja");
+		lhm.put("ten","jose");
+		lhm.put("six","nelson");
+		lhm.put("five","kelvin");
+		System.out.println(lhm); // {one=raja,ten=jose,six=nelson,five=kelvin}
+		
+		lhm.put("one","gogo");
+		System.out.println(lhm); // {one=gogo,ten=jose,six=nelson,five=kelvin}
+		
+		lhm.put(1,100);
+		System.out.println(lhm); // {one=raja,ten=jose,six=nelson,five=kelvin,1=100}
+		
+		lhm.put(null,null);
+		System.out.println(lhm); // {one=raja,ten=jose,six=nelson,five=kelvin,1=100,null=null}
+	}
+}
+
+
+TreeMap 
+========
+The underlying data structure is RED BLACK TREE.
+
+Key can't be duplicate but value can be duplicate.
+
+Insertion order is not preserved because it takes sorting order of the key.
+
+If we depend upon default natural sorting order then key can be homogenous and comparable.
+
+If we depend upon customized sorting order then key can be hetrogeneous and Non-Comparable.
+
+Key can't be null but value can be null.
+
+ex:
+----
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		TreeMap<Integer,String> tm = new TreeMap<Integer,String>();
+		tm.put(10,"ten");
+		tm.put(1,"one");
+		tm.put(5,"five");
+		System.out.println(tm); // {1=one,5=five,10=ten}
+		
+		tm.put(1,"gogo");
+		System.out.println(tm); // {1=gogo,5=five,10=ten}
+		
+		tm.put(6,null);
+		System.out.println(tm); // {1=gogo, 5=five, 6=null, 10=ten}
+		
+		//tm.put(null,"six");
+		//System.out.println(tm); // R.E NullPointerException
+	}
+}
+
+Hashtable 
+==========
+The underlying data structure is Hashtable.
+
+Key can't be duplicate but value can be duplicate.
+
+Insertion order is not preserved because it takes descending order of the key.
+
+Hetrogeneous objects are allowed for both key and value.
+
+Null insertion is not possible for both key and value.
+
+ex:
+----
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Hashtable ht = new Hashtable();
+		ht.put(5,"five");
+		ht.put(1,"one");
+		ht.put(10,"ten");
+		System.out.println(ht); // {10=ten, 5=five, 1=one}
+		
+		ht.put(1,"gogo");
+		System.out.println(ht); // {10=ten, 5=five, 1=gogo}
+		
+		//ht.put(6,null);
+		//System.out.println(ht); // R.E NullPointerException
+		
+		//ht.put(null,"six");
+		//System.out.println(ht); // R.E NullPointerException
+	}
+}
+
+Interview Questions 
+===================
+Q) Write a java program to display number of words present in a string?
+
+input:
+	this is is java java class 
+
+output:
+	this=1  is=2  java=2  class=1
+
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "this is is java java class";
+		
+		String[] sarr = str.split(" ");
+		
+		Map<String,Integer> map = new LinkedHashMap<String,Integer>();
+		
+		
+		for(String s : sarr)
+		{
+			if(map.containsKey(s))
+			{
+				map.put(s, map.get(s)+1);
+			}
+			else
+			{
+				map.put(s,1);	
+			}
+		}
+		
+		for(Map.Entry<String,Integer> entry : map.entrySet())
+		{
+			System.out.print(entry.getKey()+"="+entry.getValue()+" ");
+		}
+		
+	}
+}
+
+Q) Write a java program to display number of character present in a string?
+
+input:
+	java
+
+output:
+	j=1 a=2 v=1 
+
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "java";
+		
+		char[] carr = str.toCharArray();
+		
+		Map<Character,Integer> map = new LinkedHashMap<Character,Integer>();
+		
+		
+		for(char c : carr)
+		{
+			if(map.containsKey(c))
+			{
+				map.put(c,map.get(c)+1);
+			}
+			else
+			{
+				map.put(c,1);	
+			}
+		}
+		
+		for(Map.Entry<Character,Integer> entry : map.entrySet())
+		{
+			System.out.print(entry.getKey()+"="+entry.getValue()+" ");
+		}
+		
+	}
+}
+
+Q) Write a java program to display lucky number from given array?
+
+input:
+	4 2 3 4 3 4 9 8 4	
+output:
+	4 
+
+input:
+	1 2 2 3 3 3 4 4 4 4
+output:
+	4 
+
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		//int[] arr = {4,2,3,4,3,4,9,8,4};
+		int[] arr = {1,2,2,3,3,3,4,4,4,4};
+		
+		Map<Integer,Integer> map = new LinkedHashMap<Integer,Integer>();
+		
+		for(int i : arr)
+		{
+			if(map.containsKey(i))
+			{
+				map.put(i,map.get(i)+1);	
+			}
+			else
+			{
+				map.put(i,1);
+			}
+		}
+		
+		int maxCount=0;
+		for(Map.Entry<Integer,Integer> entry : map.entrySet())
+		{
+			if(entry.getKey() == entry.getValue())
+			{
+				if(entry.getKey() > maxCount)
+				{
+					maxCount = entry.getKey();
+				}
+			}
+		}
+		System.out.println(maxCount);
+	}
+}
+
+
+											class:47
+										       ----------
+Types of cursors in Java 
+========================
+Cursor is used to retrieve the objects one by one from Collections.
+
+We have three types of cursors.
+
+1) Enumeration 
+
+2) Iterator 
+
+3) ListIterator 
+
+
+1) Enumeration
+--------------
+It used to read objects one by one from legacy Collection objects.
+
+We can create Enumeration object as follow.
+ex:
+	Enumeration e = v.elements();
+
+Enumeration interface contains following two methods.
+ex:
+	public boolean hasMoreElements()
+	public Object nextElement() 
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Vector v = new Vector();
+		for(int i=1;i<=10;i++)
+		{
+			v.add(i);
+		}
+		
+		Enumeration e = v.elements();
+		while(e.hasMoreElements())
+		{
+			Integer i = (Integer) e.nextElement();
+			System.out.println(i);
+		}
+	}
+}
+
+Limitation with Enumeration
+---------------------------
+> Enumeration is used to retrieve the objects one by one only from legacy Collection objects.
+  Hence it is not a universal cursor.
+
+> Using Enumeration we can perform read operation but not remove operation.
+
+> To overcome come this limitation Sun Micro System introduced Iterator.
+
+2) Iterator 
+-----------
+It is used to retrieve the objects one by one from any Collection object. Hence it is a 
+universal cursor.
+
+Using Iterator we can perform read and remove operations.
+
+We can create Iterator object as follow.
+ex:
+	Iterator itr = al.iterator();
+
+Iterator interface contains following three methods.
+ex:
+	public boolean hasNext()
+	public Object next()
+	public void remove()
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		for(int i=1;i<=10;i++)
+		{
+			al.add(i);
+		}
+		
+		Iterator itr = al.iterator();
+		while(itr.hasNext())
+		{
+			Integer i  = (Integer)itr.next();
+			if(i%2==0)
+				System.out.print(i+" ");
+			else
+				itr.remove();
+		}
+	}
+}
+
+Limitations with Iterator:
+--------------------------
+> Enumeration and Iterator are used to retrieve the objects only in forward direction but not 
+  in backward direction. Hence they are not bi-directional cursors. 
+
+> Using Iterator we can perform read and remove operations but not adding and replacement of
+  new objects.
+
+> To overcome this limitation Sun Micro System introduced ListIterator.
+
+
+3) ListIterator 
+----------------
+It is used to read the objects one by one from List Collection objects.
+
+Using ListIterator we can perform read, remove, adding and replacement of new objects.
+
+We can create ListIterator object as follow.
+ex:
+	ListIterator litr = al.listIterator(); 
+
+ListIterator interface contains following 9 methods.
+ex:
+	public boolean hasNext()
+	public Object next()
+	public void remove()
+	public boolean hasPrevious()
+	public Object previous()
+	public void add(E) 
+	public void set(E) 
+	public void previousIndex()
+	public void nextIndex() 
+	
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		al.add("bala");
+		al.add("nag");
+		al.add("chiru");
+		al.add("venki");
+		
+		ListIterator litr = al.listIterator();
+		while(litr.hasNext())
+		{
+			String s = (String)litr.next();
+			System.out.println(s); 
+		}
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		al.add("bala");
+		al.add("nag");
+		al.add("chiru");
+		al.add("venki");
+		
+		ListIterator litr = al.listIterator();
+		while(litr.hasNext())
+		{
+			String s = (String)litr.next();
+			if(s.equals("bala"))
+			{
+				litr.remove();
+			}
+		}
+		System.out.println(al); // [nag,chiru,venki]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		al.add("bala");
+		al.add("nag");
+		al.add("chiru");
+		al.add("venki");
+		
+		ListIterator litr = al.listIterator();
+		while(litr.hasNext())
+		{
+			String s = (String)litr.next();
+			if(s.equals("chiru"))
+			{
+				litr.add("pavan");
+			}
+		}
+		System.out.println(al); // [bala,nag,chiru,pavan,venki]
+	}
+}
+
+ex:
+--
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ArrayList al = new ArrayList();
+		al.add("bala");
+		al.add("nag");
+		al.add("chiru");
+		al.add("venki");
+		
+		ListIterator litr = al.listIterator();
+		while(litr.hasNext())
+		{
+			String s = (String)litr.next();
+			if(s.equals("chiru"))
+			{
+				litr.set("pavan");
+			}
+		}
+		System.out.println(al); // [bala,nag,pavan,venki]
+	}
+}
+
+
+Multithreading 
+==============
+
+Q) What is the difference between Thread and Process?
+
+Thread
+-------
+	It is a leight weight sub process.
+	We can run multiple threads concurently.
+	One thread can communicate with another thread.
+
+Process
+-------
+	It is a collection of threads.
+	We can run multiple process concurently.
+	One process can't communicate with another process.
+
+
+Multitasking
+============
+Executing several task simulteneously such concept is called multitasking.
+
+We have two types of multitasking.
+
+1) Thread based multitasking 
+----------------------------
+Executing several task simultenously where each task is a same part of a program. 
+It is best suitable for programmatical level.
+
+2) Process based multitasking
+------------------------------
+Executing several task simultenously where each task is a independent process.
+It is best suitable for OS level.
+
+
+
+Mutithreading 
+=============
+Executing several threads simultenously such concept is called multithreading.
+
+Multithreading is a Java feature that enables the concurrent execution of two or more parts of a program (threads) to maximize CPU utilization.
+
+In multithreading only 10% of work should be done by a programmer and 90% of work will be done by JAVA API.
+
+The main important application areas of multithreading are
+
+1) To implements multi media graphics 
+
+2) To develop video games 
+
+3) To develop animations 
+
+and etc.
+
+
+Ways to create a thread in java
+===============================
+There are two ways to create a thread in java.
+
+1) By extending Thread class 
+
+2) By implementing Runnable interface 
+
+
+1) By extending Thread class 
+----------------------------
+class  MyThread  extends Thread 
+{
+	//work of a thread 
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		//instantiate a thread 
+		MyThread t = new MyThread();
+		
+		//start a thread
+		t.start();
+		
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+case1: Thread Schedular
+-----------------------
+If multiple threads are waiting for execution which thread has to be executed will decided by thread schedular.
+
+What algorithm, behaviour or mechanism used by thread scedular is depends upon JVM vendor.
+
+Hence we can't expect any execution order or exact output in multithreading.
+
+
+case2: Difference between t.start() and t.run()
+--------------------------------------------
+If we invoke t.start() method then a new thread will be created which is responsible to execute run() method automatically.
+
+ex:
+---
+class  MyThread  extends Thread 
+{
+	//work of a thread 
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		//instantiate a thread 
+		MyThread t = new MyThread();
+		
+		//new Thread 
+		t.start();
+		
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+If we invoke t.run() method then no new thread will be created but run() method will execute just like a normal method.
+
+ex:
+---
+class  MyThread  extends Thread 
+{
+	//work of a thread 
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		//instantiate a thread 
+		MyThread t = new MyThread();
+		
+		//no new Thread 
+		t.run();
+		
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+
+
+											class:48
+										      ------------
+case3: If we won't override run() method 
+----------------------------------------
+If we won't override run() method then Thread class run() method will execute automatically.
+
+Thread class run() method is empty implementation. Hence we won't get any output from child thread.
+
+ex:
+--
+class MyThread extends Thread
+{
+	
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		//instantiate a thread 
+		MyThread t = new MyThread();
+		
+		//start new thread 
+		t.start();
+	
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+case4: If we overload run() method 
+-----------------------------------
+If we overload run() method then t.start() method always execute run() method with zero parameters only.
+
+ex:
+---
+class MyThread extends Thread
+{
+	public void run()
+	{
+		System.out.println("0-arg method");
+	}
+	public void run(int i)
+	{
+		System.out.println("int-arg method");
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		//instantiate a thread 
+		MyThread t = new MyThread();
+		
+		//start new thread 
+		t.start();
+	
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+case5: Life cycle of a thread 
+-----------------------------
+Diagram: class48.1
+
+
+1) Once if we create a thread then our thread will be in new/born state.
+
+2) Once if we invoke t.start() method then our thread will be in ready or runnable state.
+
+3) If Thread Schedular allocates to CPU then out thread goes to running state.
+
+4) Once run() method execution is completed then out thread enters to dead state.
+
+
+2) By implementing Runnable interface 
+=====================================
+class MyRunnable implements Runnable 
+{
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+			MyRunnable r = new MyRunnable();
+			
+			Thread t = new Thread(r); // r is a targetable interface 
+			
+			//new thread 
+			t.start();
+			
+			for(int i=1;i<=5;i++)
+			{
+				System.out.println("Parent-Thread");
+			}
+	}
+}
+
+
+Setting and Getting name of a thread 
+====================================
+In java, every thread has a name automatically generated by the JVM or explicitly created by the programmer.
+
+We have following methods to set and get name of a thread.
+ex:
+	public final void setName(String name)
+	public final String getName() 
+	
+ex:
+---
+class MyThread extends Thread 
+{
+	
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.out.println(Thread.currentThread().getName()); // main 
+		
+		MyThread t = new MyThread();
+		System.out.println(t.getName());// Thread-0
+		
+		Thread.currentThread().setName("Parent-Thread");
+		System.out.println(Thread.currentThread().getName()); // Parent-Thread
+		
+		t.setName("Child-Thread");
+		System.out.println(t.getName());//Child-Thread
+		
+	}
+}
+
+
+
+Daemon Thread 
+=============
+Daemon threads are low priority threads which are running in a background.
+
+We have following list of daemon threads.
+
+ex:
+	Garbage Collector 
+	Finalizer 
+	Signal Dispatch 
+	ActionListener 
+	and etc. 
+
+Daemon threads provides the services to user threads.
+
+Life of daemon thread is depend upon user threads because when user thread died then daemon thread will die automatically.
+
+We can change the behaviour of daemon thread before user threads. If we try to change the behaviour of daemon thread after user threads then we will get runtime exception called IllegalThreadStateException.
+
+To change the behaviour of daemon thread we will use setDaemon(true) method.
+
+To check a thread is a daemon or not we will use isDaemon() method.
+
+ex:
+---
+class MyThread extends Thread 
+{
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println(Thread.currentThread().isDaemon());
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		MyThread t = new MyThread();
+		t.setDaemon(true);
+		t.start();	
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Parent-Thread");
+		}
+	}
+}
+
+
+
+Thread Priority 
+===============
+In java, every thread has a priority automatically generated by JVM or explicitly provided by the programmer.
+
+The valid range of thread priority is 1 to 10. Where 1 is a least priority and 10 is a highest priority. 
+
+If we take thread priority more then 10 then we will get runtime exception called IllegalArgumentException.
+
+Thread class defines following standard constants as thread priority.
+ex:
+	Thread.MAX_PRIORITY  - 10
+	Thread.NORM_PRIORITY - 5 
+	Thread.MIN_PRIORITY  - 1 
+
+We don't have such priority like LOW_PRIORITY and HIGH_PRIORITY.
+
+A thread which is having highest priority will be executed first.
+
+If multiple threads having same priority then we can't expect any execution order or exact output.
+
+Thread schedular uses thread priority while allocating to CPU.
+
+We have following methods to set and get thread priority.
+ex:
+	public final void setPriority(int priority)
+	public final int getPriority() 
+
+ex:
+---
+class MyThread extends Thread 
+{
+	
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.out.println(Thread.currentThread().getPriority()); // 5
+		
+		MyThread t = new MyThread();
+		System.out.println(t.getPriority()); // 5 
+		
+		Thread.currentThread().setPriority(9);
+		System.out.println(Thread.currentThread().getPriority()); // 9 
+		
+		t.setPriority(4);
+		System.out.println(t.getPriority()); // 4
+		
+		t.setPriority(11); // R.E IllegalArgumentException 
+	}
+}
+
+
+Ways to prevent a thread from execution 
+=======================================
+There are three ways to prevent(stop) a thread from execution.
+
+1) yield()
+
+2) join() 
+
+3) sleep() 
+
+1) yield()
+----------
+It pause current execution thread and gives the priority to other threads having same priority.
+
+If there is no waiting threads or low priority threads then same thread continue it's execution.
+
+If multiple waiting threads same priority then we can't expect any execution order.
+
+A thread which is yielded when it will get a chance for execution is dependent upon mercy of thread schedular.
+
+ex:
+	public static native void yield() 
+
+Diagram: class48.2
+
+
+											class:49
+										     -------------
+ex:
+---
+class MyThread extends Thread 
+{
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		MyThread t = new MyThread();
+		t.start();
+		Thread.currentThread().yield();
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("parent-Thread");
+		}
+	}
+}
+
+2) join()
+=========
+If a thread wants to wait untill the completion of some other thread then we need to use join() method.
+
+A join() method throws one checked exception i.e InterruptedException so we must and should handle that exception by using try and catch block or by using throws statement.
+
+ex:
+	public final void join()throws InterruptedException 
+	public final void join(long ms)throws InterruptedException
+	public final void join(long ms,int ns)throws InterruptedException
+
+Diagram: class49.1
+
+ex:
+---
+class MyThread extends Thread 
+{
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+		}
+	}
+}
+class  Test 
+{
+	public static void main(String[] args)throws InterruptedException
+	{
+		MyThread t = new MyThread();
+		t.start();
+		t.join();
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("parent-Thread");
+		}
+	}
+}
+
+3) sleep() 
+==========
+If a thread don't want to perform any operations on perticular amount of time then we need to use sleep() method.
+
+A sleep() method throws one checked exception i.e InterruptedException so we must and should handle that exception by using try and catch block or by using throws statement.
+
+ex:
+	public static native void sleep()throws InterruptedException 
+	public static native void sleep(long ms)throws InterruptedException
+	public static native void sleep(long ms,int ns)throws InterruptedException
+
+Diagram: class49.2
+
+ex:
+---
+class MyThread extends Thread 
+{
+	public void run()
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("Child-Thread");
+			try
+			{
+				Thread.sleep(2000);
+			}
+			catch (InterruptedException ie)
+			{
+				ie.printStackTrace();
+			}
+		}
+	}
+}
+class  Test 
+{
+	public static void main(String[] args)
+	{
+		MyThread t = new MyThread();
+		t.start();
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println("parent-Thread");
+		}
+	}
+}
+
+Problem without synchronization 
+===============================
+If there is no synchronization then we will face following problems.
+
+1) Data inconsistency 
+
+2) Thread interference 
+
+ex:
+---
+class Table 
+{
+	void printTable(int n)
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println(n*i);
+			try
+			{
+				Thread.sleep(2000);
+			}
+			catch (InterruptedException ie)
+			{
+				ie.printStackTrace();
+			}
+		}
+	}
+}
+class MyThread1 extends Thread 
+{
+	Table t;
+	MyThread1(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(5);
+	}
+}
+class MyThread2 extends Thread 
+{
+	Table t;
+	MyThread2(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(10);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Table obj = new Table();
+		MyThread1 t1=new MyThread1(obj);
+		MyThread2 t2=new MyThread2(obj);
+		t1.start();
+		t2.start();
+	}
+}
+
+Synchronization 
+================
+A synchronized keyword is applicable for methods and blocks.
+
+a synchronization allows only one thread to execute at a time. Hence we can achieve thread safety.
+
+The main advantage of synchronization is we can achieve data consistency.
+
+The main disadvantage of synchronization is waiting time of a thread will increase which effects on the performance.
+
+Synchronization deals with lock mechanism.
+
+Whenever a thread wants to access the object first it has to acquire the lock of it and release it when thread completes it's task.
+
+In synchronization threads will get the lock automatically.
+
+If there is a specific requirement then only we need to use synchronization.
+
+If a thread is executing synchronized method then other threads are not allowed to execute another synchronized method. But they can execute non-synchronize method concurently.
+
+ex:
+---
+class Table 
+{
+	synchronized void printTable(int n)
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println(n*i);
+			try
+			{
+				Thread.sleep(2000);
+			}
+			catch (InterruptedException ie)
+			{
+				ie.printStackTrace();
+			}
+		}
+	}
+}
+class MyThread1 extends Thread 
+{
+	Table t;
+	MyThread1(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(5);
+	}
+}
+class MyThread2 extends Thread 
+{
+	Table t;
+	MyThread2(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(10);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Table obj = new Table();
+		MyThread1 t1=new MyThread1(obj);
+		MyThread2 t2=new MyThread2(obj);
+		t1.start();
+		t2.start();
+	}
+}
+
+
+synchronized block 
+==================
+If we want to perform synchronization on specific resource of a program then we need to use synchronized block.
+
+If we have 100 lines but we want to perform synchronization only for 10 lines then we need to use synchronized block.
+
+If we keep all the logics inside synchronized block then synchronized method also acts like a synchronized method.
+
+ex:
+---
+class Table 
+{
+	void printTable(int n)
+	{
+		synchronized(this)
+		{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println(n*i);
+			try
+			{
+				Thread.sleep(2000);
+			}
+			catch (InterruptedException ie)
+			{
+				ie.printStackTrace();
+			}
+		}
+		}//sync block 
+	}
+}
+class MyThread1 extends Thread 
+{
+	Table t;
+	MyThread1(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(5);
+	}
+}
+class MyThread2 extends Thread 
+{
+	Table t;
+	MyThread2(Table t)
+	{
+		this.t=t;
+	}
+	public void run()
+	{
+		t.printTable(10);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Table obj = new Table();
+		MyThread1 t1=new MyThread1(obj);
+		MyThread2 t2=new MyThread2(obj);
+		t1.start();
+		t2.start();
+	}
+}
+
+static synchronization 
+=====================
+If we declare any static method as synchronized is called static synchronization.
+
+In static synchronization the lock will be on class but not on object.
+
+ex:
+---
+class Table 
+{
+	synchronized static void printTable(int n)
+	{
+		for(int i=1;i<=5;i++)
+		{
+			System.out.println(n*i);
+			try
+			{
+				Thread.sleep(2000);
+			}
+			catch (InterruptedException ie)
+			{
+				ie.printStackTrace();
+			}
+		}
+	}
+}
+class MyThread1 extends Thread 
+{
+	public void run()
+	{
+		Table.printTable(5);
+	}
+}
+class MyThread2 extends Thread 
+{
+	public void run()
+	{
+		Table.printTable(10);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		MyThread1 t1=new MyThread1();
+		MyThread2 t2=new MyThread2();
+		t1.start();
+		t2.start();
+	}
+}
+
+
+Inter thread communication 
+==========================
+Inter-thread communication is possible by using wait(), notify() and notifyAll() method.
+
+A thread which is waiting for notification has to call wait() method.
+
+A thread which is giving notification has to call notify() or notifyAll() method.
+
+Wait(), notify() and notifyAll() these are the methods of Object class.
+
+To call wait(), notify() and notifyAll() method we must have synchronized area.
+
+If we call wait() method then our thread will release lock immediately and goes to waiting state.
+
+If we call notify() and notifyAll() method our thread will release the lock but not immeditely.
+
+Except wait(), notify() and notifyAll() method there is no way to release the lock.
+
+ex:
+---
+class MyThread extends Thread 
+{
+	int total = 0;
+	
+	public void run()
+	{
+		synchronized(this)
+		{
+			System.out.println("Child started calulation");
+			for(int i=1;i<=10;i++)
+			{
+				total+=i;	
+			}
+			System.out.println("Child Giving Notification");
+			this.notify();
+		}
+	}
+}
+class Test 
+{
+	public static void main(String[] args)throws InterruptedException 
+	{
+		MyThread t = new MyThread();
+		t.start();
+		synchronized(t)
+		{
+			System.out.println("Main Method waiting for notification");
+			t.wait();
+			System.out.println("Main Method Got notification");
+			System.out.println(t.total);
+		}
+	}
+}
+
+
+DeadLock 
+=========
+Deadlock will occur in a situation when a thread is waiting for object lock which is acquired by another thread and that thread is waiting for object lock which is acquired by first thread. Here both the threads are ready to release the lock but no body will release this situtation is called deadlock in java.
+
+ex:
+---
+
+class Test 
+{
+	public static void main(String[] args)throws InterruptedException 
+	{
+		final String res1="hi";
+		final String res2="bye";
+		
+		Thread t1 = new Thread()
+		{
+			public void run()
+			{
+				synchronized(res1)
+				{
+					System.out.println("Thread1 : Locking Resource1");
+					synchronized(res2)
+					{
+						System.out.println("Thread1 : Locking Resource2");
+					}
+				}
+			}
+		};
+		
+		Thread t2 = new Thread()
+		{
+			public void run()
+			{
+				synchronized(res2)
+				{
+					System.out.println("Thread2 : Locking Resource2");
+					synchronized(res1)
+					{
+						System.out.println("Thread2 : Locking Resource1");
+					}
+				}
+			}
+		};
+		
+		t1.start();
+		t2.start();
+	}
+}
+
+Disadvantages of Multithreading 
+==============================
+1) Deadlock
+
+2) Thread starvation 
+
+3) Debugging 
+
+
+
+											class:50
+										    ------------------
+Thread pool 
+============
+Thread pool is a part of java.util.concurrent package.
+
+A thread pool is collection of pre-initialized worker threads that are used to perform multiple tasks.
+
+Instead of creating new thread for every task. We can submit the task to the thread pool which contains fixed number of threads to handle multiple tasks efficiently.
+
+Advantages:
+
+> Improved Performance 
+ - It handles overhead of creating new thread for each task.
+
+> Resource Management
+ - It handles concurent threads to prevent the load on system.
+
+> Scalibility:
+ - It handles thousands of short-lived tasks simultenously.	
+
+> Managable
+ - Task can be queued, scheduled and cancelled.
+
+Diagram: class50.1
+
+Note:
+-----
+ThreadPoolExecutor is used to create custom thread pool in java.
+
+program
+-------
+import java.util.concurrent.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		ThreadPoolExecutor executor = new ThreadPoolExecutor(3,5,10,TimeUnit.MINUTES,
+						new ArrayBlockingQueue<>(5), 													Executors.defaultThreadFactory(),
+						new ThreadPoolExecutor.DiscardPolicy()
+						);
+		
+		for(int i=1;i<=11;i++)
+		{
+			executor.submit(()->{
+				
+				try
+				{
+					Thread.sleep(2000);
+				}
+				catch (InterruptedException ie)
+				{
+					ie.printStackTrace();
+				}
+				
+				System.out.println("Task is executed by : "+Thread.currentThread().getName());
+			});
+		}
+
+		executor.shutdown();
+	}
+}
+
+Java 8 Features 
+===============
+
+Functional interface 
+====================
+Interface which contains only one abstract method is called functional interface.
+
+We have following list of functional interface.
+ex:
+	Comparable 
+	Runnable 
+	ActionListener 
+	and etc.
+
+It can have any number of default methods and static methods.
+
+It is also known as SAM interface or Single Abstract Method interface.
+
+The main objective of functional interface is to achieve functional programming.
+ex:
+	a = f1(){}
+
+	f1(f2(){})
+	{
+	}
+
+@FunctionalInterface annotation is used to declare functional interface which is optional.
+
+syntax:
+------
+	@FunctionalInterface 
+	interface <interface_name>
+	{
+		-
+		- // 1 abstract method 
+		- // default methods 
+		- // static methods 
+		-
+	}
+
+ex:
+---
+@FunctionalInterface 
+interface A 
+{
+	public abstract void m1();
+}
+class B implements A 
+{
+	public void m1()
+	{
+		System.out.println("M1-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.m1();
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface A 
+{
+	public abstract void m1();
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		//anonymous inner class
+		A a = new A()
+		{
+			public void m1()
+			{
+				System.out.println("M1-Method");		
+			}
+		};
+		a.m1();
+	}
+}
+
+
+Lamda Expression 
+================
+Lamda expression introduced in Java 8.
+
+Lamda expression is used to concise the code.
+
+We can use Lamda expression when we have function interface.
+
+Lamda expression consider as method.
+
+The main objective of Lamda expression is to achieve functional programming.
+
+Lamda expression does not allow name, returntype and modifiers.
+
+ex:
+	Method 
+	------
+		public void m1()
+		{
+			System.out.println("M1-Method");
+		}
+
+	Lamda expression 
+	--------------
+		()->
+		{
+			System.out.println("M1-Method");
+		};
+
+ex:
+---
+@FunctionalInterface 
+interface A 
+{
+	public abstract void m1();
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = ()->{
+					System.out.println("M1-Method");
+				};
+		a.m1();
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface A 
+{
+	public abstract void m1(int i,int j);
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = (int i,int j)->{
+					System.out.println(i+j);
+				};
+		a.m1(10,20);
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface A 
+{
+	public abstract int m1(int i,int j);
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = (int i,int j)->{
+					return i+j;
+				};
+		System.out.println(a.m1(20,30));
+	}
+}
+
+
+Default methods in interface 
+============================
+Default methods in interface introduced in Java 8.
+
+Java provides facility to declare a method in interface and tagged with default keyword.
+
+Default method is a non-abstract method.
+
+Default methods we can be override.
+
+syntax:
+-------
+	default returntype <method_name>()
+	{
+		-
+		- //code to be execute 
+		-
+	}
+
+ex:
+---
+
+interface A 
+{
+	//abstract method 
+	public abstract void m1();
+	
+	//default method 
+	default void m2()
+	{
+		System.out.println("default-method");
+	}
+}
+class B implements A 
+{
+	@Override 
+	public void m1()
+	{
+		System.out.println("abstract-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.m1();
+		a.m2();
+	}
+}
+
+ex:
+---
+
+interface A 
+{
+	//abstract method 
+	public abstract void m1();
+	
+	//default method 
+	default void m2()
+	{
+		System.out.println("default-method");
+	}
+}
+class B implements A 
+{
+	@Override 
+	public void m1()
+	{
+		System.out.println("abstract-Method");
+	}
+	@Override
+	public void m2()
+	{
+		System.out.println("Override-default-method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.m1();
+		a.m2();
+	}
+}
+
+Using default methods of an interface we can achieve multiple inheritance
+
+ex:
+---
+interface Right 
+{
+	default void m1()
+	{
+		System.out.println("Right-M1-Method");
+	}
+}
+interface Left 
+{
+	default void m1()
+	{
+		System.out.println("Left-M1-Method");
+	}
+}
+class Middle implements Right,Left 
+{
+	@Override
+	public void m1()
+	{
+		System.out.println("Middle-M1 Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Middle m = new Middle();
+		m.m1();
+	}
+}
+
+ex:
+---
+interface Right 
+{
+	default void m1()
+	{
+		System.out.println("Right-M1-Method");
+	}
+}
+interface Left 
+{
+	default void m1()
+	{
+		System.out.println("Left-M1-Method");
+	}
+}
+class Middle implements Right,Left 
+{
+	@Override
+	public void m1()
+	{
+		Right.super.m1();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Middle m = new Middle();
+		m.m1();
+	}
+}
+
+ex:
+---
+interface Right 
+{
+	default void m1()
+	{
+		System.out.println("Right-M1-Method");
+	}
+}
+interface Left 
+{
+	default void m1()
+	{
+		System.out.println("Left-M1-Method");
+	}
+}
+class Middle implements Right,Left 
+{
+	@Override
+	public void m1()
+	{
+		Right.super.m1();
+		Left.super.m1();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Middle m = new Middle();
+		m.m1();
+	}
+}
+
+Static methods in interface 
+==========================
+Static methods in interface introduced in Java 8.
+
+Java provides facility to declare methods in interface and tagged with static keyword.
+
+Static method is a non-abstract method.
+
+Static methods can't be override.
+
+syntax:
+------
+	static returntype method_name()
+	{
+		-
+		- //code to be execute 
+		-
+	}
+
+ex:
+---
+interface A 
+{
+	static void m1()
+	{
+		System.out.println("M1-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A.m1();
+	}
+}
+
+											
+											class:51
+									   	   -----------------
+Stream API 
+==========
+Stream API introduced in Java 8.
+
+Stream API present in java.util.stream package.
+
+It allows functional style programming and makes our code simple and readable.
+
+Stream API is used process collection of objects.
+
+Stream API is used to perform bulk operations on Collections.
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,9,1,3,5,2);
+		
+		List<Integer> newList = list.stream().filter(i-> i%2==0).collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,9,1,3,5,2);
+		
+		long result = list.stream().filter(i-> i%2==0).count();
+		
+		System.out.println(result);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,8,3,9,4);
+		
+		List<Integer> newList = list.stream().sorted().collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,8,3,9,4);
+		
+		List<Integer> newList = list.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+----
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,8,3,9,4);
+		
+		long small = list.stream().min((i1,i2)->i1.compareTo(i2)).get();
+		
+		System.out.println(small); 
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,8,3,9,4);
+		
+		long big = list.stream().max((i1,i2)->i1.compareTo(i2)).get();
+		
+		System.out.println(big); 
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,6,8,3,3,9,4,3,9);
+		
+		List<Integer> newList = list.stream().distinct().collect(Collectors.toList());
+		
+		System.out.println(newList);
+		
+	}
+}
+
+
+Q) Write a java program to compare two dates?
+
+
+import java.time.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		LocalDate date1 = LocalDate.now(); // 22-08-2025
+		
+		LocalDate date2 = LocalDate.of(2025,02,15); 
+		
+		if(date1.compareTo(date2)>0)
+			System.out.println("Date1 is greatest");
+		else if(date1.compareTo(date2)<0)
+			System.out.println("Date2 is greatest");
+		else
+			System.out.println("Both are same");
+		
+	}
+}
+
+forEach() method 
+================
+A forEach() method introduced in Java 8.
+
+It is used to iterate the objects from Collections.
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,1,9,2,4);
+		
+		list.forEach(ele -> System.out.print(ele+" "));
+		
+	}
+}
+
+ex:
+--
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Set<Integer> set = Set.of(8,1,3,9,6);
+		
+		set.forEach(ele -> System.out.print(ele+" "));
+		
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Map<Integer,String> map = Map.of(1,"one",2,"two",3,"three");
+		
+		map.forEach((key,value) -> System.out.println(key+"="+value));
+		
+	}
+}
+
+Method Reference (::)
+=====================
+Method reference introduced in Java 8.
+
+It is a special type of lamda expression.
+
+It concise and readable way to refer to existing methods by name, serving as a shorthand for certain lambda expressions. 
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(6,9,1,3,5,4);
+		
+		list.forEach(System.out::println);
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Map<Integer,String> map = Map.of(1,"one",2,"two",3,"three");
+		
+		map.forEach(Test::entry);
+	}
+	public static void entry(Integer key,String value)
+	{
+		System.out.println(key+"="+value);
+	}
+}
+
+
+Q) Write a java program to display employees information in sorting order of employee id?
+
+import java.util.*;
+import java.util.stream.*;
+class Employee
+{
+	private int empId;
+	private String empName;
+	private double empSal;
+	
+	Employee(int empId,String empName,double empSal)
+	{
+		this.empId=empId;
+		this.empName=empName;
+		this.empSal=empSal;
+	}
+	//getter methods 
+	public int getEmpId()
+	{
+		return empId;
+	}
+	public String getEmpName()
+	{
+		return empName;
+	}
+	public double getEmpSal()
+	{
+		return empSal;
+	}
+	
+	//toString() method 
+	public String toString()
+	{
+		return empId+" "+empName+" "+empSal;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Employee> list = new ArrayList<Employee>();
+		list.add(new Employee(104,"Alan",4000d));
+		list.add(new Employee(102,"Kelvin",2000d));
+		list.add(new Employee(103,"Mark",3000d));
+		list.add(new Employee(101,"Jose",1000d));
+		
+		List<Employee> newList = list.stream().sorted(Comparator.comparingInt(Employee::getEmpId)).collect(Collectors.toList());
+		
+		newList.forEach(emp -> System.out.println(emp));
+	}
+}
+
+Q) Write a java program to display employees information in sorting order of employee name?
+
+import java.util.*;
+import java.util.stream.*;
+class Employee
+{
+	private int empId;
+	private String empName;
+	private double empSal;
+	
+	Employee(int empId,String empName,double empSal)
+	{
+		this.empId=empId;
+		this.empName=empName;
+		this.empSal=empSal;
+	}
+	//getter methods 
+	public int getEmpId()
+	{
+		return empId;
+	}
+	public String getEmpName()
+	{
+		return empName;
+	}
+	public double getEmpSal()
+	{
+		return empSal;
+	}
+	
+	//toString() method 
+	public String toString()
+	{
+		return empId+" "+empName+" "+empSal;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Employee> list = new ArrayList<Employee>();
+		list.add(new Employee(104,"Alan",4000d));
+		list.add(new Employee(102,"Kelvin",2000d));
+		list.add(new Employee(103,"Mark",3000d));
+		list.add(new Employee(101,"Jose",1000d));
+		
+		List<Employee> newList = list.stream().sorted(Comparator.comparing(Employee::getEmpName)).collect(Collectors.toList());
+		
+		newList.forEach(emp -> System.out.println(emp));
+	}
+}
+
+										
+
+											class:52
+										    ----------------
+Q) When Java throws NullPointerException?
+
+When our code attempts to read object reference which is not initialized then we will get NullPointerException.
+
+ex:
+	Test t = null;
+	System.out.println(t.i); // R.E NullPointerException 
+
+	Test t=null;
+	t.methodOne();  // R.E NullPointerException 
+
+	int[] arr=null;
+	System.out.println(arr[0]); // R.E NullPointerException 
+
+	ArrayList al = null;
+	System.out.println(al.get(0)); // R.E NullPointerException 
+
+	Test t=null;
+	synchronized(t)
+	{
+	}
+	// R.E NullPointerException 
+
+To overcome this limitation we need to following things.
+
+1) Intialized the object before using it.
+
+2) Perform null checks before dereferencing of an object.
+
+3) Using Optional class to perform null checks gracefully.
+	
+
+1) Intialized the object before using it
+-----------------------------------------
+ex:
+	Test t = new Test();
+	System.out.println(t.i); 
+
+	Test t=new Test();
+	t.methodOne();  
+
+	int[] arr=new int[3];
+	System.out.println(arr[0]); 
+
+	ArrayList al = new ArrayList();
+	System.out.println(al.get(0)); 
+
+	Test t=new Test();
+	synchronized(t)
+	{
+	}
+	
+
+
+2) Perform null checks before dereferencing of an object
+--------------------------------------------------------
+class Test  
+{
+	//instance variable 
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = null;
+		
+		if(t==null)
+		{
+			t = new Test();
+		}
+		System.out.println(t.i); // 10
+	}
+}
+
+Optional
+=========
+Optional class introduced in Java 8.
+
+Optional class present in java.util package.
+
+Optional class is used to perform null checks.
+
+There are three ways to create object for Optional class.
+
+ex:
+	Optional<Object> optional = Optional.empty();
+	Optional<Object> optional = Optional.of();
+	Optional<Object> optional = Optional.ofNullable();
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		Optional<Object> optional = Optional.empty();
+		System.out.println(optional); //Optional.empty
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		String str="Hi";
+		Optional<Object> optional = Optional.of(str);
+		System.out.println(optional); //Optional[Hi]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		String str=null;
+		Optional<Object> optional = Optional.of(str);
+		System.out.println(optional); //R.E NullPointerException 
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		String str="Hi";
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional); //Optional[Hi]
+		System.out.println(optional.get());// Hi 
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		String str=null;
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional.orElse("Value Not Found"));  
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{		
+		String str=null;
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional.orElseThrow(()->new NullPointerException("No value")));  
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	//instance variable 
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = null;
+		
+		Optional<Object> optional = Optional.ofNullable(t);
+		
+		if(!optional.isPresent())
+		{
+			t = new Test();
+		}
+		System.out.println(t.i); // 10
+	}
+}
+
+Interview Questions 
+====================
+
+1) Write a java program to create thread-safe singleton class?
+
+class Singleton 
+{
+	private static Singleton single=null;
+	
+	//private constructor
+	private Singleton()
+	{
+		System.out.println("Singleton constructor");
+	}
+	
+	//thread safe method 
+	public synchronized static Singleton getInstance()
+	{
+		if(single==null)
+		{
+			single = new Singleton();
+		}
+		return single;
+	}
+	
+	public static void display()
+	{
+		System.out.println("Display Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Runnable task = ()->{
+								Singleton s = Singleton.getInstance();
+								s.display();
+							};	
+		Thread t1=new Thread(task);
+		Thread t2=new Thread(task);
+		Thread t3=new Thread(task);
+		
+		t1.start();
+		t2.start();
+		t3.start();
+	}
+}
+
+2) Write a java program to create user defined exception and demonstrate it's meaning throw and catch it?
+
+import java.util.Scanner;
+class InvalidAgeException extends RuntimeException 
+{
+	InvalidAgeException(String message)
+	{
+		super(message);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the age :");
+		int age = sc.nextInt();
+		
+		try
+		{
+			validate(age);
+		}
+		catch (InvalidAgeException iae)
+		{
+			System.out.println("Exception occured : "+iae.getMessage());
+		}
+		
+	}
+	public static void validate(int age)
+	{
+		if(age<18)
+			throw new InvalidAgeException("U r not eligible to vote");
+		else
+			System.out.println("You are eligible to vote");
+	}
+}
+
+3) Illustrate diamond problem in multiple inheritance?
+
+Java does not directly support multiple inheritance of classes.
+
+But it supports multiple inheritance via interfaces.
+
+A class must provide its implementation to resolve the ambiguity. This eliminates the issues that arise from the Diamond Problem.
+
+ex:
+---
+interface Dog 
+{
+	default void sound()
+	{
+		System.out.println("Bow Bow");
+	}
+}
+interface Cat 
+{
+	default void sound()
+	{
+		System.out.println("Meow Meow");
+	}
+}
+class Animal implements Dog,Cat
+{
+	@Override
+	public void sound()
+	{
+		Cat.super.sound();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Animal a = new Animal();
+		a.sound();
+	}
+}
+
+
+4) Write a java program using multi-label switch case in java?
+
+import java.util.Scanner;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the day :");
+		String day = sc.next().toLowerCase();
+		
+		switch(day)
+		{
+			case "monday","tuesday","wednesday","thursday","friday" -> 
+					System.out.println("Weekdays ");
+			
+			case "saturday","sunday" -> 
+					System.out.println("Weekends");
+			
+			default ->
+				System.out.println("Invalid Day");
+		}
+	}
+}
+
+5) Iterate over a Map (any key and value samples) using stream functions and lamda expression?
+
+ex:
+--
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Map<String,Integer> map = Map.of("one",1,"two",2,"three",3);
+		
+		map.entrySet()
+			.stream()
+			.forEach(entry -> System.out.println(entry.getKey() +"="+entry.getValue()));
+	}
+}
+
+
+6) Write a java program to write and read from text file?
+
+input:
+	Name,Age,City 
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static final String FILE_NAME="abc.txt";
+	
+	public static void main(String[] args)
+	{
+		writeToFile();	
+		System.out.println("");
+		readFromFile();
+	}
+	public static void writeToFile()
+	{
+		try(BufferedWriter bw =new BufferedWriter(new FileWriter(FILE_NAME));)
+		{
+			bw.write("Name,Age,City");
+			bw.newLine();
+			bw.write("Alan,49,Florida");
+			bw.newLine();
+			bw.write("Jose,19,Texas");
+			bw.newLine();
+			bw.write("Alex,34,Chicago");
+			bw.newLine();
+			bw.flush();
+			System.out.println("Data Inserted");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	} 
+	public static void readFromFile()
+	{
+		try(BufferedReader br = new BufferedReader(new FileReader(FILE_NAME));)
+		{
+			System.out.println("Date Retrieve :");
+			String line;
+			while((line=br.readLine())!=null)
+			{
+				String[] sarr = line.split(",");
+				if(sarr.length==3)
+				{
+					System.out.println(sarr[0]+" "+sarr[1]+" "+sarr[2]);
+				}
+			}
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Q) Write a sample to sort data (numbers) in an 2-dimensional array[4*5]. using two loops only?
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[][] arr = {
+						{6,1,9},
+						{2,4,5},
+						{3,7,8}
+					};
+		
+		int rows = arr.length;
+		int cols = arr[0].length;
+		int total = rows * cols;
+		
+		int[] flat = new int[total];
+		
+		//copy the data from 2-D to 1-D 
+		int index=0;
+		for(int i=0;i<rows;i++)
+		{
+			for(int j=0;j<cols;j++)
+			{
+				flat[index++]=arr[i][j];
+			}
+		}
+		
+		
+		//sorting logic 
+		for(int i=0;i<flat.length;i++)
+		{
+			for(int j=i+1;j<flat.length;j++)
+			{
+				if(flat[i]>flat[j])
+				{
+					//swapping 
+					int temp = flat[i];
+					flat[i]=flat[j];
+					flat[j]=temp;
+				}
+			}
+		}
+		
+	
+		//convert 1-D to 2-D 
+		int idx=0;
+		for(int i=0;i<rows;i++)
+		{
+			for(int j=0;j<cols;j++)
+			{
+					arr[i][j]= flat[idx++];
+			}
+		}
+		
+		
+		//display the data 
+		for(int i=0;i<rows;i++)
+		{
+			for(int j=0;j<cols;j++)
+			{
+				System.out.print(arr[i][j]+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+		
+	}
+}
+
+Q) Write a program using lamda expression to implements functional interface (without custom interface) to perform arithmetic operations?
+
+
+BiFunction is a functional interface, which accepts two arguments and returns a result. The interface contains two methods: The apply() method. The andThen() method.
+
+ex:
+---
+import java.util.function.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		BiFunction<Integer,Integer,Integer> add = (i1,i2) ->  i1+i2;
+		BiFunction<Integer,Integer,Integer> subtract = (i1,i2) -> i1-i2;
+		
+		int a=10,b=20;
+		System.out.println("Addition : "+add.apply(a,b));
+		System.out.println("Subtraction : "+subtract.apply(a,b));
+	}
+}
+
+Write a java program to find and print the first element in sorted list ? Hint use Streams.
+
+input:
+	5 8 1 3 9 2 
+
+output:
+	1 
+
+
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list = List.of(5,8,1,3,9,2);
+		
+		Optional<Integer> optional =list.stream().sorted().findFirst();
+		
+		System.out.println(optional.get());
+	}
+}
+
+Q) Write a java program to print names sorted in alphabetic order from a list? Hint use Stream.
+
+input:
+	cat  banana  dog  apple 
+
+output:
+	apple banana cat dog 
+
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<String> list = List.of("cat","banana","dog","apple");
+		
+		list.stream().sorted().forEach(s -> System.out.print(s+" "));
+	}
+}
+
+
+Q) Given a list of strings , find out all the string starting with vowels using stream functions?
+
+input:
+	apple, banana, orange, umbrella, grape, elephant 
+
+
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<String> list = List.of("apple","banana","orange","umbrella","grape","elephant");
+		
+		list.stream().filter(s -> { 
+			char ch = Character.toLowerCase(s.charAt(0));
+			return ch=='a' || ch=='e'|| ch=='i' || ch=='o' || ch=='u';
+			}).forEach(s -> System.out.print(s+" "));
+			
+		
+	}
+}
+
+Q) Write a java program to check two LinkedList are equals?
+
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		
+		LinkedList<Integer> list1 = new LinkedList<Integer>();
+		list1.add(4);
+		list1.add(1);
+		list1.add(9);
+		
+		LinkedList<Integer> list2 = new LinkedList<Integer>();
+		list2.add(4);
+		list2.add(1);
+		list2.add(9);
+		list2.add(19);
+		
+		boolean flag = list1.equals(list2);
+		
+		if(flag)
+			System.out.println("Both are equals");
+		else
+			System.out.println("Both are not equals");
+		
+	}
+}
+
+Q) Write a java program to reverse an array without using another array?
+
+input:
+	1 2 3 4 5
+
+output:
+	5 4 3 2 1 
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={1,2,3,4,5};		
+		
+		int start=0;
+		int end=arr.length-1;
+		
+		while(start<end)
+		{
+			int temp = arr[start];
+			arr[start]=arr[end];
+			arr[end]=temp;
+			
+			start++;
+			end--;
+		}
+		
+		//display elements
+		for(int i:arr)
+		{
+			System.out.print(i+" ");
+		}
+		
+	}
+}
+
+Q) Merge two sorted list into a single sorted list using java streams?
+
+input:
+	1 3 5 7 9
+	2 4 6 8 10
+
+
+import java.util.*;
+import java.util.stream.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		List<Integer> list1 = List.of(1,3,5,7,9);
+		List<Integer> list2 = List.of(2,4,6,8,10);
+		
+		List<Integer> newList = Stream.concat(list1.stream(),list2.stream())
+			.sorted().collect(Collectors.toList());
+		
+		newList.forEach(e -> System.out.print(e+" "));
+
+	}
+}

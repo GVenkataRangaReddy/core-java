@@ -1,0 +1,3166 @@
+											class:36
+										      ============
+Types of objects
+================
+We have two types of objects in java.
+
+1) Immutable object
+
+2) Mutable object 
+
+1) Immutable object
+--------------------
+After object creation if we perform any changes then for every change a new object will be created such type of object is called immutable object.
+ex:
+	String and Wrapper classes 
+
+2) Mutable object
+-----------------
+After object creation if we perform any changes then all the required changes will be done in a single object such type of object is called mutable object.
+ex:
+	StringBuffer and StringBuilder 
+
+
+
+
+
+String 
+=======
+It is a collection of characters which is enclosed in a double quotation.
+
+Once if we create a String object we can't perform any changes if we perform any changes then for every change a new object will be created such behaviour is called immutability of an object.
+
+Diagram: class36.1
+
+
+Q) What is the difference between  == and .equals() method?
+
+==
+----
+It is used for address comparison or reference comparison.
+It is applicable for object types and primitive types.
+
+ex:
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String s1 = new String("ihub");
+		
+		String s2 = new String("ihub");
+		
+		System.out.println(s1==s2); // false 
+
+	}
+}
+
+
+.equals()
+---------
+It is used for content comparision and it is a case sensitive
+It is applicable only for object types.
+
+ex:
+---
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String s1 = new String("ihub");
+		
+		String s2 = new String("ihub");
+		
+		System.out.println(s1.equals(s2)); // true 
+
+	}
+}
+
+Once if we create a String object two objects will be created . One is on heap and another is on SCP (String Constant Pool) area but reference always points to heap area.
+
+Diagram: class36.2
+
+Object creation in SCP area is always optional. First JVM will check is there any object is created with same content or not. If it is created then JVM simply refers to that object. If it is not created then JVM will create a new object. Hence there is no chance of having duplicate objects in SCP area.
+
+Garbage collector can't access objects of SCP area even though they don't have any reference.
+
+SCP objects will destroy automatically whenever JVM shutdowns or terminated.
+
+Diagram: class36.3
+
+
+Interning of String object 
+==========================
+With the help of heap object reference if we need corresponding SCP object reference then we need to use intern() method.
+
+Diagram: class36.4
+
+
+String important methods 
+=======================
+Q) Write a java program to find out length of a string?
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str = "ihubtalent";
+		System.out.println(str.length()); // 10
+	}
+}
+
+Q) Write a java program to convert lowercase string to uppercase string?
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str = "ihubtalent";
+		
+		str = str.toUpperCase();
+		
+		System.out.println(str); // IHUBTALENT
+	}
+}
+
+
+Q) Write a java program to convert uppercase string to lowercase string?
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str = "IHUBTALENT";
+		
+		str = str.toLowerCase();
+		
+		System.out.println(str); // ihubtalent
+	}
+}
+
+
+Q) Write a java program to check both strings is equals to not?
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str1="ihub";
+		String str2="talent";
+		
+		System.out.println(str1.equals(str2)); // false 
+		
+		System.out.println(str1.equals("ihub")); // true 
+		
+		System.out.println(str1.equalsIgnoreCase("IHUB")); // true  
+	}
+}
+
+Q) Write a java program to concatinate two strings?
+
+input:
+	ihub
+	talent
+output:
+	ihubtalent
+
+ex:
+---
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str1="ihub";
+		String str2="talent";
+		String result = str1.concat(str2); 
+		System.out.println(result);
+	}
+}
+
+
+Q) Write a java program to display the string character by character?
+
+input:
+	hello 
+
+output:
+	h
+	e
+	l
+	l
+	o 
+
+ex:
+---
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str="hello";
+	
+		for(int i=0;i<str.length();i++)
+		{
+			System.out.println(str.charAt(i));
+		}
+		
+	}
+}
+
+ex:
+---
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str=" ihub talent ";
+	
+		str = str.trim();
+		
+		System.out.println(str);
+		
+	}
+}
+
+
+Q) Write a java program to remove special characters from given string?
+
+input:
+	Ih@ub_Ta#le&n$t12
+
+Output:
+	IhubTalent12
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str="Ih@ub_Ta#le&n$t12";
+		
+		str = str.replaceAll("[^A-Za-z0-9]","");
+		
+		System.out.println(str);
+	}
+}
+
+
+Q) Write a java program to remove spaces from given string?
+
+input:
+	str = "  I hub Ta le nt  "
+
+output:
+	IhubTalent
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str="  I hub Ta le nt  ";
+		
+		//str = str.replaceAll(" ","");
+		
+		str = str.replaceAll("\\s","");
+		
+		System.out.println(str);
+	}
+}
+
+Q) Write a java program to continate two strings?
+
+input:
+	ihub12
+	talent28
+output:	
+	ihubtalent40
+
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String str1="ihub12";
+		String str2="talent28";
+
+		String word1=str1.replaceAll("[^A-Za-z]","");
+		int num1 = Integer.parseInt(str1.replaceAll("[^0-9]",""));
+			
+		String word2=str2.replaceAll("[^A-Za-z]","");
+		int num2 = Integer.parseInt(str2.replaceAll("[^0-9]",""));
+		
+		int num = num1+num2;
+		String word = word1+word2;
+		
+		System.out.println(word+num);
+	}
+}
+
+                                                      					class:37
+										     ==============
+
+Q) Write a java program to find out number of digits ,find it sum and check it is even or odd?
+
+input:
+	NEX123
+
+output;
+	Number of Digits : 3
+	Sum of Digits : 6
+	It is even number 
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="NEX123";
+		
+		String s = str.replaceAll("[^0-9]","");
+		
+		System.out.println("Number of Digits :"+s.length());
+		
+		int sum=0;
+		for(int i=0;i<s.length();i++)
+		{
+			int n = Character.getNumericValue(s.charAt(i));
+			sum+=n;
+		}
+		System.out.println("Sum of Digits :"+sum);
+		
+		if(sum%2==0)
+			System.out.println("It is even number");
+		else
+			System.out.println("It is odd number");
+	}
+}
+
+
+Q) Write a java program to sort the characters in a given string?
+
+input:
+	eadcbf
+output:
+	abcdef 
+
+
+import java.util.Arrays;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="eadcbf";
+		
+		char[] carr=str.toCharArray();
+		
+		Arrays.sort(carr);
+		
+		//make string empty
+		str="";
+		for(char ch:carr)
+		{
+			str+=ch;
+		}
+		System.out.println(str);
+	}
+}
+
+
+
+✅ Summary:
+
+String → char[] → s.toCharArray()
+
+char[] → String → new String(arr)
+
+char → String → Character.toString(c) or String.valueOf(c)
+
+String → char → s.charAt(0)
+
+✅ Convert String[] → String
+String[] words = {"java", "python", "c"};
+String joined = String.join(" ", words);
+
+System.out.println(joined);
+
+
+
+
+Q)Write a java program to perform right rotation of a given string?
+
+input:
+	str = ihubtalent 
+	cnt = 2
+	
+output:
+	ubtalentih
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "ihubtalent"; 
+		int cnt = 2;
+		
+		String word1 = str.substring(cnt,str.length());
+		String word2 = str.substring(0,cnt);
+		str = word1+word2;
+		System.out.println(str);
+	}
+}
+
+Q) Write a java program to display the extension of a file?
+
+input:
+	abc.txt 
+
+output:
+	txt 
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "abc.txt"; 
+		
+		int index = str.indexOf('.');
+		
+		String newStr = str.substring(index+1,str.length());
+	
+		System.out.println(newStr);
+	}
+}
+
+
+Q) Write a java program to insert a word in a given index?
+
+input:
+	str = ihubtalent
+	index = 4
+	word = for 
+
+output:
+	ihubfortalent
+
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "ihubtalent";
+		int index = 4;
+		String word = "for";
+
+		String word1 = str.substring(0,index);
+	
+		String word2 = str.substring(index);
+		
+		str = word1+word+word2;
+		System.out.println(str);
+	}
+}
+
+
+Q) Write a java program to display reverse of a string?
+
+input:
+	hello 
+
+output:
+	olleh 
+
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "hello";
+		
+		String rev="";
+		for(int i=str.length()-1;i>=0;i--)
+		{
+			rev+=str.charAt(i);
+		}
+		System.out.println(rev);
+	}
+}
+
+
+Q) Write a java program to check given string is palindrome or not?
+
+input:
+	racar 
+
+output:
+	It is a palindrome string 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "racar";
+		
+		String rev="";
+		for(int i=str.length()-1;i>=0;i--)
+		{
+			rev+=str.charAt(i);
+		}
+		
+		if(str.equals(rev))
+			System.out.println("It is a palindrome string");
+		else
+			System.out.println("It is not a palindrome string");
+	}
+}
+
+
+Write a java program to display reverse of a sentence?
+
+input:
+	This is java class 
+
+output:
+	class java is This 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "This is java class";
+		
+		String[] sarr = str.split(" ");
+		
+		//reading reverse 
+		for(int i=sarr.length-1;i>=0;i--)
+		{
+			System.out.print(sarr[i]+" ");
+		}
+	}
+}
+
+
+Q) Write a java program to display reverse of a word?
+
+input:
+	This is java class
+
+output:
+	sihT si avaj ssalc 
+
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "This is java class";
+		
+		String[] sarr = str.split(" "); //This     is     java       class
+		
+		//for each loop
+		for(String s : sarr)
+		{
+			//reading reverse 
+			for(int i=s.length()-1;i>=0;i--)
+			{
+				System.out.print(s.charAt(i));
+			}
+			//add space 
+			System.out.print(" ");
+		}
+	}
+}
+
+
+Q) Write a java program to display palindrome string?
+
+input:
+	racar is madam for students 
+
+output:
+
+	racar madam
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "racar is madam for students";
+		
+		String[] sarr = str.split(" ");
+		
+		for(String s : sarr)
+		{
+			String rev="";
+			for(int i=s.length()-1;i>=0;i--)
+			{
+				rev+=s.charAt(i);
+			}
+			if(s.equals(rev))
+				System.out.print(s+" ");
+		}
+	}
+}
+ 
+
+Q) Write a java program to display the string starting with uppercase letter?
+
+input:
+	This is Java class For student
+
+output:
+	This  Java  For 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "This is Java class For student";
+		
+		String[] sarr = str.split(" ");
+		
+		for(String s : sarr)
+		{
+			if(s.charAt(0)>='A' && s.charAt(0)<='Z')
+			{
+				System.out.print(s+" ");
+			}
+		}
+	}
+}
+
+Q) Write a java program to convert uppercase to lowercase and lowercase to uppercase letters?
+
+input:
+	IhUbTAlenT
+
+output:
+	iHuBtaLENt 
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "IhUbTAlenT";
+		
+		char[] carr = str.toCharArray();
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(carr[i]>='A' && carr[i]<='Z')
+				carr[i] = (char)(carr[i]+32);
+			else if(carr[i]>='a' && carr[i]<='z')
+				carr[i] = (char)(carr[i]-32);
+		}
+		str="";
+		for(char c : carr)
+		{
+			str+=c;
+		}
+		System.out.println(str);
+	}
+}
+
+
+Q) Write a java program to display the string in a given format?
+
+input:
+	XYZ
+
+output:
+	XY 
+	XZ 
+	YX 
+	YZ 
+	ZX 
+	ZY 
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "XYZ";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			for(int j=0;j<str.length();j++)
+			{
+				if(i!=j)
+				{
+					System.out.println(str.charAt(i)+""+str.charAt(j));
+				}
+			}
+		}
+	}
+}
+
+Q) Write a java program to display duplicate and unique characters from given string?
+
+input:
+	sessiseppi 
+
+output:
+	duplicates : sepi 
+	uniques   : seip
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = "sessiseppi";
+		
+		String duplicates="";
+		String unique="";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			String current = Character.toString(str.charAt(i));
+			
+			if(unique.contains(current))
+			{
+				if(!duplicates.contains(current))
+				{
+					duplicates+=current;
+					continue;
+				}
+				else
+				{
+					continue;
+				}
+			}
+			unique+=current;
+		}
+		System.out.println("Duplicate characters :"+duplicates);
+		System.out.println("Unique Characters :"+unique);
+	}
+}
+
+
+											class:38
+										      ============
+Q) Write a java program to find out most repeating character in a given string?
+
+input:
+	ihubtalentinstitute
+
+output:
+	t repeating for 5 times 
+
+	class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ihubtalentinstitute";
+		
+		char ch=' ';
+		int maxCount=0;
+		
+		for(int i=0;i<str.length();i++)
+		{
+			int cnt=0;
+			
+			for(int j=0;j<str.length();j++)
+			{
+				if(str.charAt(i) == str.charAt(j))
+				{
+					cnt++;
+				}
+			}
+			if(cnt>maxCount)
+			{
+				maxCount=cnt;
+				ch = str.charAt(i);
+			}
+		}
+		System.out.println(ch+" is repeating for "+maxCount+" times");
+	}
+}
+
+Q) Jack purchased a new laptop for his office work. His son started to learn new words using letters.So Jack wants to write a program to find out longest word created by his son.
+
+input:
+	apple   cat   elephant   ball 
+
+output:
+	elephant 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="apple cat elephant ball";
+		String[] sarr = str.split(" ");
+		
+		int cnt=0;
+		String word="";
+		for(String s : sarr)
+		{
+			int len = s.length();
+			if(len>cnt)
+			{
+				cnt=len;
+				word=s;
+			}
+		}
+		System.out.println(word);
+	}
+}
+
+Q) Write a java program to encode the string?
+
+input:
+	1106
+
+output:
+	AAJF
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="1106";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			int n = Character.getNumericValue(str.charAt(i));
+			
+			if(n>0)
+			{
+				System.out.print((char)('A'+n-1));
+			}
+			else
+			{
+				int k = Integer.parseInt(str.substring(i-1,i+1));
+				System.out.print((char)('A'+k-1));
+			}
+			
+		}
+	}
+}
+
+Q) Write a java program to Decode the string?
+
+input:
+	AAJF
+
+output:
+	1106
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="AAJF";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			char ch = str.charAt(i);
+			
+			int n = ch - 'A' + 1;
+			
+			if(String.valueOf(n).contains("0"))
+			{
+				System.out.print(n%10);
+			}
+			else
+			{
+				System.out.print(n);
+			}
+		}
+	}
+}
+
+Q) Write a java program to display the string in a given format?
+
+input:
+	A1B2C3D4
+
+output:
+	ABBCCCDDDD 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="A1B2C3D4";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(Character.isAlphabetic(str.charAt(i)))
+			{
+				System.out.print(str.charAt(i));
+			}
+			else
+			{
+				int n = Character.getNumericValue(str.charAt(i));	
+				for(int k=1;k<n;k++)
+				{
+					System.out.print(str.charAt(i-1));	
+				}
+			}
+		}
+	}
+}
+
+Q) Write a java program to find out given string is Anagram or not?
+
+input:
+	silent 
+	listen 
+
+output:
+	It is a Anagram string 
+
+
+import java.util.Arrays;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str1="silent";
+		String str2="listen";
+		
+		char[] ch1 = str1.toCharArray();
+		char[] ch2 = str2.toCharArray();
+		
+		Arrays.sort(ch1); // e i l n s t 
+		Arrays.sort(ch2); // e i l n s t 
+		
+		if(ch1.length != ch2.length)
+		{
+			System.out.println("It is not a Anagram string");
+		}
+		else
+		{
+			boolean flag=true;
+			for(int i=0;i<ch1.length && i<ch2.length;i++)
+			{
+				if(ch1[i]!=ch2[i])
+				{
+					flag=false;
+					break;
+				}
+			}
+			if(flag==true)
+				System.out.println("It is a Anagram string");
+			else
+				System.out.println("It is not a Anagram string");
+		}
+
+	}
+}
+
+Q) Write a java program to display permutation of given string?
+
+input:
+	ABC 
+
+output:
+	ABC 
+	ACB
+	BAC 
+	BCA
+	CBA 
+	CAB 
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ABC";	
+		isPermutation(str.toCharArray(),0);
+	}
+	public static void  isPermutation(char[] arr,int fi)
+	{
+		if(fi==arr.length-1)
+		{
+			System.out.println(arr);
+			return;
+		}
+		for(int i=fi;i<arr.length;i++)
+		{
+			swap(arr,fi,i);
+			isPermutation(arr,fi+1);
+			swap(arr,fi,i);
+		}
+	}
+	public static void swap(char[] arr,int fi,int i)
+	{
+		char temp = arr[fi];
+		arr[fi]=arr[i];
+		arr[i]=temp;
+	}
+}
+
+Assignments
+===========
+Q) Write a java program to display the string in a given format?
+
+input:
+	ABBCCCDDDD
+output:
+	A1B2C3D4
+
+
+Q) Write a java program to count number of uppercase letters, lowercase letters, digits , words and spaces in a string?
+
+input:
+	This Is Java Class38
+
+output:
+	Uppercase letters : 4
+	Lowercase letters : 11
+	Digits : 2 
+	Words : 4
+	Spaces : 3
+
+
+											class:39
+										      ============
+StringBuffer 
+=============
+If our content change frequently then it is never recommanded to use String because for every change a new object will be created.
+
+To overcome this limitation Sun Micro System introduced StringBuffer.
+
+In StringBuffer all the required changes will be done in a same object.
+
+constructor 
+-----------
+
+1) StringBuffer sb = new StringBuffer()
+---------------------------------------
+It creates empty StringBuffer object with default initial capacity of 16.
+
+If capacity reaches to maximum capacity then new capacity will be created with below formulea.
+
+ex:
+	new_capacity = current_capacity+1*2;
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer();
+		
+		System.out.println(sb.capacity()); // 16
+		
+		sb.append("abcdefghijklmnop");
+		
+		System.out.println(sb.capacity()); // 16
+		
+		sb.append("qr");
+		
+		System.out.println(sb.capacity()); // 16+1*2=34
+	}
+}
+
+2) StringBuffer sb = new StringBuffer(int initialCapacity)
+---------------------------------------------------
+It is used to create a StringBuffer object with specified initial capacity.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer(19);
+		
+		System.out.println(sb.capacity()); // 19
+	
+	}
+}
+
+3) StringBuffer sb = new StringBuffer(String s)
+----------------------------------------------
+It creates StringBuffer object equivalent to String. 
+
+Here capacity will be created with below formulea.
+
+ex:
+	capacity = s.length()+16;
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer("ihubtalent");
+		
+		System.out.println(sb.capacity()); // 10+16=26
+	
+	}
+}
+
+Q) Write a java program to display reverse of a string?
+
+input:
+	hello
+
+output:
+	olleh 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="hello";
+		
+		StringBuffer sb = new StringBuffer(str);
+		
+		String rev = sb.reverse().toString();
+		
+		System.out.println(rev);
+	}
+}
+
+
+Q) Write a java program to check given string is palindrome or not?
+
+input:
+	racar 
+
+output:
+	It is a palindrome string 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="racar";
+		
+		StringBuffer sb = new StringBuffer(str);
+		
+		String rev = sb.reverse().toString();
+		
+		if(str.equals(rev))
+			System.out.println("It is a palindrome string");
+		else
+			System.out.println("It is not a palindrome string");
+	}
+}
+
+Q) Write a java program to multiply two arrays?
+
+input:
+	6 3 2
+	1 4 
+
+output:
+	8848 (632*14)
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr1={6,3,2};
+		int[] arr2={1,4}; 
+		
+		int a = Integer.parseInt(arrayToString(arr1));
+		int b = Integer.parseInt(arrayToString(arr2));
+		System.out.println(a*b);
+	}
+	public static String arrayToString(int[] arr) // 6 3 2 
+	{
+		StringBuffer sb = new StringBuffer();
+		for(int i: arr)
+		{
+			sb.append(i);
+		}
+		
+		return sb.toString();
+	}
+}
+
+Q) Write a java program to display the string in a given format?
+
+input:
+	ABBCCCDDDD
+
+output:
+	A1B2C3D4
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ABBCCCDDDD";
+		
+		StringBuffer sb = new StringBuffer();
+	
+		int cnt=1;
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(i<str.length()-1 && str.charAt(i)==str.charAt(i+1))
+			{
+				cnt++;
+			}
+			else
+			{
+				sb.append(str.charAt(i)).append(cnt);
+				cnt=1;
+			}
+		}
+		System.out.println(sb.toString());
+	}
+}
+
+
+Q) Write a java program to display number of 2's ?
+
+input:
+	22
+
+output:
+	6 (2,12,20,21,22)
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int n=22;
+		
+		StringBuffer sb = new StringBuffer();
+		
+		for(int i=1;i<=n;i++)
+		{
+			sb.append(i);	
+		}
+		
+		//count number of 2's
+		int cnt=0;
+		for(int i=0;i<sb.length();i++)
+		{
+			if(sb.charAt(i)=='2')
+			{
+				cnt++;
+			}
+		}
+		System.out.println(cnt);
+	}
+}
+
+
+StringBuilder 
+============
+StringBuilder is exactly same as StringBuffer with following differences.
+
+StringBuffer					StringBuilder 
+--------------					-------------
+Methods are synchronized.			Methods are not synchronized.
+
+At a time only one thread is allowed to		At a time multiple threads are allowed to 
+operate on StringBuffer object. Hence 		operator on StringBuilder object. Hence 
+StringBuffer is thread safe.			StringBuilder is not thread safe.
+
+Effectively performance is low because threads 	Effectively performance is high because 
+have to wait.					there is no waiting threads.
+
+It is introduced in 1.0 version.		It is introduced in 1.5 version.
+
+
+Q) Write a java program to display reverse of a given number?
+
+input:
+	123
+
+output:
+	321
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int n=123;
+		
+		//convert int to string 
+		String str = Integer.toString(n);
+		
+		StringBuilder sb = new StringBuilder(str);
+		str = sb.reverse().toString();
+		
+		//convert string to int 
+		n = Integer.parseInt(str);
+		System.out.println(n); 
+	}
+}
+
+Note:
+-----
+If our content fixed then we need to use String.
+
+If our content change frequently where thread safety is required then we need to use StringBuffer.
+
+If our content change frequently where thread safety is not required then we need to use StringBuilder.
+
+
+
+StringTokenizer 
+===============
+StringTokenizer is a class which is present in java.util package.
+
+StringTokenizer class is used to tokenize the string irrespective of regular expression.
+
+We can create StringTokenizer object as follow.
+
+ex:
+	StringTokenizer st = new StringTokenizer(String s,RegularExpression regex);
+
+StringTokenizer class contains following methods.
+ex:
+	public boolean hasMoreTokens()
+	public String nextToken()
+	public boolean hasMoreElements()
+	public Object nextElement()
+	public void countTokens()
+
+ex:
+---
+import java.util.StringTokenizer;
+class Test  
+{
+	public static void main(String[] args) 
+
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		System.out.println(st.countTokens());
+	}
+}
+
+ex:
+---
+import java.util.StringTokenizer;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		while(st.hasMoreTokens())
+		{
+			String str = st.nextToken();
+			System.out.println(str);
+		}
+	}
+}
+
+ex:
+---
+import java.util.StringTokenizer;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		while(st.hasMoreElements())
+		{
+			String str = (String)st.nextElement();
+			System.out.println(str);
+		}
+	}
+}
+
+ex:
+--
+import java.util.StringTokenizer;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("9,99,999",",");
+		while(st.hasMoreElements())
+		{
+			String str = (String)st.nextElement();
+			System.out.println(str);
+		}
+	}
+}
+
+Random class
+============
+Random class present in java.util package.
+
+It is used to generate pseudo random numbers.
+
+ex:
+---
+import java.util.Random;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt();
+		System.out.println(n); 
+	}
+}
+
+ex:
+---
+import java.util.Random;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt(100);
+		System.out.println(n); 
+	}
+}
+
+ex:
+---
+import java.util.Random;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt(30,60);
+		System.out.println(n); 
+	}
+}
+
+											class:40
+										    =================
+Exception Handling 
+==================
+
+Q) What is the difference between Exception and Error?
+
+Exception 
+---------
+	Exception is a problem for which we can provide solution programmatically.
+	Exception will raise due to syntax errors.
+	ex:
+		ArithmeticException 
+		FileNotFoundException 
+		IllegalArgumentException 
+
+Error
+-----
+	Error is a problem for which we can't provide solution programmatically.
+	Error will raise due to lack of system resources.
+	ex:
+		OutOfMemoryError 
+		StackOverFlowError
+		LinkageError 
+
+
+As a part of java application development, it is a responsibility of a programmer to provide smooth termination for every java program.
+
+We have two types of terminations.
+
+1) Smooth termination / Graceful termination
+--------------------------------------------
+During the program execution suppose if we are not getting any interruption in the middle of the program such type of termination is called smooth termination.
+
+ex:
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		System.out.println("Hello World!");
+	}
+}
+
+2) Abnormal termination 
+------------------------
+During the program execution suppose if we are getting some interruptions in the middle of the program such type of termination is called abnormal termination.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		System.out.println(10/0);
+	}
+}
+
+If any exception raised in our program we must and should handle that exception otherwise our program will terminates abnormally.
+
+Exception will display name of the exception, description of the exception and line number of the exception.
+
+
+Types of Errors 
+================
+We have three types of errors.
+
+1) Logical Error 
+----------------
+	program: 
+		int a=10,b=20;
+		System.out.println("sum of two numbers is ="+a+b); 
+
+	o/p:
+		sum of two numbers is = 1020
+
+2) Compile Time Error 
+---------------------
+	Program:
+			System.out.println("Hello World")
+
+	o/p:
+			C.T.E: semicolon is missing 
+
+3) Runtime Error 
+----------------
+	Runtime errors are also known exceptions. 
+	ex:
+		Dream11
+
+
+Exception 
+=========
+It is a unwanted , unexpect event which disturbs normal flow of our program.
+
+Exceptions always raised at runtime so they are also known as runtime events.
+
+The main objective of exception handling is to provide graceful termination.
+
+In java, exceptions are divided into two types.
+
+1) Predefined exceptions   
+
+2) Userdefined exceptions 
+
+1) Predefined exceptions 
+-------------------------
+Built-in exceptions are called predefined exceptions.
+
+It is classified into two types.
+
+Diagram: class40.1
+
+i) Checked exceptions 
+---------------------
+Exceptions which are checked by the compiler at the time of compilation is called checked exceptions.
+ex:
+	InterruptedException 
+	IOException 
+	FileNotFoundException 
+
+ii) Unchecked exceptions 
+-------------------------
+Exceptions which are checked by the JVM at the time of runtime is called unchecked exceptions.
+ex:
+	ArithmeticException 
+	ClassCastException 
+	IllegalArgumentException 
+
+
+If any checked exception raised in our program we must and should handle that exception by using try and catch block.
+
+try block 
+-----------
+It is a block which contains risky code.
+
+It associates with catch block or finally block.
+
+If any exception raised in try block then it won't be executed.
+
+It is used to throw the exception to catch block.
+
+catch block 
+-----------
+It is a block which contains error handling code.
+
+It always associate with try block.
+
+It is used to catch the exception which is thrown by try block.
+
+If there is no exception in try block then catch block won't be executed.
+
+A catch block will take exception name as parameter and that name must match with exception class name.
+
+syntax:
+-------
+	try
+	{
+		-
+		- // Risky Code 
+		-
+	}
+	catch(Exception e)
+	{
+		-
+		- // Error Handling Code 
+		-
+	}
+
+
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+		}
+		catch (Exception e)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	try-block 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	catch-block 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("stmt1");
+			System.out.println(10/0);
+			System.out.println("stmt2");
+		}
+		catch (ArithmeticException ae)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	stmt1
+	catch-block 
+
+Various ways to display exception details 
+=========================================
+Throwable class defines following three methods to display exception details.
+
+1) printStackTrace() 
+-------------------
+It is used to display name of the exception , description of the exception and line number of the exception.
+
+2) toString() 
+------------
+It is used to display name of the exception and description of the exception.
+
+3) getMessage() 
+--------------
+It is used to display description of the exception.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+			
+			System.out.println("===================");
+			
+			System.out.println(ae.toString());
+			
+			System.out.println("===================");
+			
+			System.out.println(ae.getMessage());
+		}
+	}
+}
+
+A try block with multiple catch blocks
+=======================================
+A try block can have multiple catch blocks.
+
+If a try block contains multiple catch blocks then order of catch blocks is very important,it should be from child to parent but not from parent to child.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			System.out.println("From AE");
+		}
+		catch(RuntimeException re)
+		{
+			System.out.println("From RE");
+		}
+		catch(Exception e)
+		{
+			System.out.println("From E");
+		}
+	}
+}
+
+finally block 
+-------------
+It is never recommanded to maintain cleanup code in try block because if any exception raised in try block then it won't be executed.
+
+It is never recommanded to maintain cleanup code in catch block because if there is no exception in try block then catch block won't be executed.
+
+We need a place where we can maintain cleanup code and it should execute irrespective exception raised or not such block is called finally block.
+
+syntax:
+------
+	try
+	{
+		-
+		- // Risky Code 
+		-
+	}
+	catch(Exception e)
+	{
+		-
+		- // Error Handling Code 
+		-
+	}
+	finally
+	{
+		-
+		- // Cleanup code 
+		-
+	}	
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	try-block 
+	finally-block 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	java.lang.ArithmeticException: / by zero
+        at Test.main(Test.java:7)
+	finally-block
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=1;
+		
+		try
+		{
+			i++;
+		}
+		catch (Exception e)
+		{
+			i++;
+		}
+		finally
+		{
+			i++;
+		}
+		System.out.println(i);//3
+	}
+}
+
+A try with finally combination is valid in java.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{	
+		try
+		{
+			System.out.println("try-block");
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	try-block 
+	finally-block 
+
+ex:
+-----
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{	
+		Scanner sc = null;
+		String name = null;
+		try
+		{
+			sc = new Scanner(System.in);
+			System.out.println("Enter the name :");
+			name = sc.next();
+			System.out.println("Welcome :"+name);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			sc.close();
+		}
+	}
+}
+
+Q) What is the difference between final, finally and finalize ?
+
+final 
+-----
+It is a modifier which is applicable for variables ,methods and classes.
+If we declare any variable as final then reinitialization of that variable is not possible.
+If we declare any method as final then overriding of that method is not possible.
+If we declare any class as final then creating child class is not possible.
+
+finally 
+-------
+It is a block which contains cleanup code and it executes irrespective of exceptions are raised or not. Handle or not.
+
+finalize 
+--------
+It is a method called by garbage collector just before destroying an object for clenaup activity.
+
+
+
+
+
+
+
+											class:41
+										      ============
+Q) Write a program to handle multiple exceptions using single catch block?
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			//System.out.println(10/0);
+			
+			/*
+			int[] arr=null;
+			System.out.println(arr[0]);
+			*/
+			
+			Thread.currentThread().setPriority(11);
+		}
+		catch (ArithmeticException | NullPointerException | IllegalArgumentException e)
+		{
+			e.printStackTrace();
+		}
+	}
+}
+
+
+Garbage Collector 
+=================
+Garbage collector is also known as Daemon thread.
+
+A thread which is running in a background to provide services is called daemon thread.
+
+It is a programming feature that manages memory allocation and deallocation of a program.
+
+There are two ways to call garbage collector in java.
+
+1) System.gc() 
+
+2) Runtime.getRuntime().gc() 
+
+1) System.gc() 
+---------------
+class Test  
+{
+	//instance variable 
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = new Test();
+		System.out.println(t.i); // 10
+		
+		t = null;
+		
+		System.gc();
+	}
+	public void finalize()
+	{
+		System.out.println("Finalize method");
+	}
+}
+
+
+2) Runtime.getRuntime().gc() 
+------------------------------
+class Test  
+{
+	//instance variable 
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = new Test();
+		System.out.println(t.i); // 10
+		
+		t = null;
+		
+		Runtime.getRuntime().gc();
+	}
+	public void finalize()
+	{
+		System.out.println("Finalize method");
+	}
+}
+
+try-with-resources
+===================
+A try-with-resources introduced in Java 7.
+
+A try-with-resource is a try statement that declares one or more resources.
+
+A try-with-resource ensures that each resource will be closed at the end of the program.
+
+ex:
+---
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try(Scanner sc = new Scanner(System.in))
+		{
+			System.out.println("Enter the name :");
+			String name = sc.next();
+			System.out.println("Welcome :"+name);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		
+	}
+}
+
+
+throws statement
+================
+If any checked exception raised in our program so we must and should handle that exception by using try and catch block or by using throws statement.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			Thread.sleep(3000);
+			System.out.println("Welcome to Java Class");
+		}
+		catch (InterruptedException ie)
+		{
+			ie.printStackTrace();
+		}
+			
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args)throws InterruptedException
+	{
+			Thread.sleep(5000);
+			System.out.println("Welcome to Java Class");
+		
+	}
+}
+
+throw statement 
+===============
+Somtimes we will create exception object explicitly and handover to JVM manually by using throw statement.
+
+ex:
+	throw new ArithmeticException("Don't divide by zero");
+
+Diagram: class41.1
+
+
+2) User defined exceptions 
+==========================
+Exceptions which are created by the user based on the application requirements are called userdefined exceptions or custom exceptions.
+
+ex:
+	NoInterestInJavaException 
+	NoPracticeException 
+	NoJobException 
+	
+Program
+--------
+import java.util.Scanner;
+class TooYoungException extends RuntimeException 
+{
+	TooYoungException(String s)
+	{
+		super(s);
+	}
+}
+class TooOldException extends RuntimeException 
+{
+	TooOldException(String s)
+	{
+		super(s);
+	}
+}
+class Test  
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the age :");
+		int age = sc.nextInt();
+		
+		if(age<18)
+			throw new TooYoungException("U r not eligible to vote");
+		else
+			throw new TooOldException("U r eligible to vote");
+	}
+}
+
+Singleton class 
+===============
+A class which allows us to create only one object is called singleton class.
+
+A singleton is one of the design pattern which ensures that a class must have only one instance.
+
+Using singleton class we can improve the performance of an application.
+
+To create a singleton class we required private constructor and static method.
+
+ex:
+---
+class Singleton 
+{
+	static Singleton single=null;
+	
+	private Singleton()
+	{
+	}
+	
+	public static Singleton getInstance()
+	{
+		if(single==null)
+		{
+			single = new Singleton();
+		}
+		return single;
+	}
+}
+class Test  
+{
+	public static void main(String[] args)
+	{
+		Singleton s1 = Singleton.getInstance();
+		System.out.println(s1.hashCode());
+		
+		Singleton s2 = Singleton.getInstance();
+		System.out.println(s2.hashCode());
+	}
+}
+
+
+
+java.io package 
+===============
+
+File
+====
+	File f = new File("abc.txt");
+
+File checks is there any "abc.txt" file already created or not. If it is created then 'f' simply refers to that file. If it is not created then File class will not create any physical file.
+
+ex:
+---
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		File f = new File("abc.txt");
+		System.out.println(f.exists()); // false 
+	}
+}
+
+A File can be used to create a physical file.
+
+ex:
+---
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try
+		{
+			File f = new File("abc.txt");
+			System.out.println(f.exists()); // false 
+		
+			f.createNewFile();
+			System.out.println(f.exists()); // true 
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+		
+	}
+}
+
+
+A File can be used to create a directory.
+
+ex:
+---
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+			File f = new File("ihub");
+			System.out.println(f.exists()); // false 
+		
+			f.mkdir();
+			System.out.println(f.exists()); // true 
+	
+	}
+}
+
+											class:42
+										       -----------  
+FileWriter 
+==========
+It is used to insert character oriented data into a file.
+
+syntax:
+------
+	FileWriter fw = new FileWriter(file f);
+
+If file does not exist then FileWriter will create a physical file.
+
+Methods 
+-------
+1) write(int ch)
+-------------
+	It is used to insert single character into a file.
+
+2) write(char[] ch)
+------------------
+	It is used to insert collection of characters in a file.
+
+3) write(String s)
+-------------
+	It is used to insert string in a file.
+
+4) flush()
+---------
+	It gives guarantee that last character of a file is also inserted.
+
+5) close()
+---------
+	It is used to close FileWriter object.
+
+ex:
+----
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try(FileWriter fw = new FileWriter("aaa.txt");)
+		{
+			fw.write(98);//b
+		
+			fw.write("\n");
+		
+			char[] ch={'a','b','c'};
+			fw.write(ch); 
+		
+			fw.write("\n");
+		
+			fw.write("ihub\ntalent");
+		
+			fw.flush();
+			
+			System.out.println("Please check the location");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+FileReader 
+==========
+It is used to read character oriented data from a file.
+
+constructor
+----------
+	FileReader fr = new FileReader(File f);
+
+Methods 
+-------
+1) read()
+--------
+	It is used to read next character from a file and returns unicode value.
+	If next character is not available then it will return -1.
+
+2) read(char[] ch)
+-----------------
+	It is used to read collection of characters from a file.
+
+3) close() 
+---------
+	It is used to close FileReader object.
+
+ex:1
+----
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try(FileReader fr = new FileReader("aaa.txt");)
+		{
+			int i = fr.read();
+			while(i!=-1)
+			{
+				System.out.print((char)i);
+				i= fr.read();
+			}
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+ex:2
+-----
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try
+		{
+			File f = new File("aaa.txt");
+			FileReader fr = new FileReader(f);
+			
+			char[] ch=new char[(int)f.length()];
+			
+			fr.read(ch);
+			
+			for(char c : ch)
+			{
+				System.out.print(c);
+			}
+			
+			fr.close();
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Limitations with FileWriter and FileReader
+==========================================
+While inserting the data using FileWriter we need to insert line seperators(\n) which is very headache for the programmer.
+
+While reading the data using FileReader we need to read character by character which is not convenient to the programmer.
+
+To overcome this limitation Sun Micro System introduced BufferedWriter and BufferedReader.
+
+
+BufferedWriter 
+==============
+It is used to insert character oriented data into a file.
+
+constructor 
+-----------
+	BufferedWriter bw = new BufferedWriter(Writer w);
+
+BufferedWriter can't communicate with files directly. It takes the support of Writer object.
+ex:
+	BufferedWriter bw = new BufferedWriter(new FileWriter("bbb.txt"));
+
+If that file is not available then it creates a physical file.
+
+Methods 
+-------
+
+1) write(int ch)
+-------------
+	It is used to insert single character into a file.
+
+2) write(char[] ch)
+------------------
+	It is used to insert collection of characters in a file.
+
+3) write(String s)
+-------------
+	It is used to insert string in a file.
+
+4) flush()
+---------
+	It gives guarantee that last character of a file is also inserted.
+
+5) close()
+---------
+	It is used to close BufferedWriter object.
+
+6) newLine()
+-----------
+	It is used to insert a new line in a file.
+
+
+ex:
+---
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try(BufferedWriter bw = new BufferedWriter(new FileWriter("bbb.txt"));)
+		{
+			bw.write(98);// b 
+			bw.newLine();
+			char[] ch={'a','b','c'};
+			bw.write(ch); 
+			bw.newLine();
+			bw.write("ihubtalent");
+			bw.flush();
+			System.out.println("Please check the location");
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+BufferedReader
+==============
+It is enhanced reader to read character oriented data from a file.
+
+constructor
+---------
+	BufferedReader br = new BufferedReader(Reader r);
+
+BufferedReader can't communicate with file directly. It takes the support of Reader object.
+ex:
+	BufferedReader br = new BufferedReader(new FileReader("bbb.txt"));
+
+The main advanced of BufferedReader over FileReader is we can read line by line instead of 
+character by character.
+
+Methods 
+-------
+1) read()
+--------
+	It is used to read next character from a file and returns unicode value.
+	If next character is not available then it will return -1.
+
+2) read(char[] ch)
+-----------------
+	It is used to read collection of characters from a file.
+
+3) close() 
+---------
+	It is used to close BufferedReader object.
+
+4) readLine()
+------------
+	It is used to read next line from a file. If next line is not available then 
+	it will return null.
+
+ex:
+---
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try(BufferedReader br = new BufferedReader(new FileReader("bbb.txt"));)
+		{
+			String line = br.readLine();
+			while(line!=null)
+			{
+				System.out.println(line);
+				line = br.readLine();
+			}
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+PrintWriter 
+===========
+It is a enhanced writer to write character oriented data into a file.
+
+constructor
+---------
+	PrintWriter pw = new PrintWriter(File f);
+	PrintWriter pw = new PrintWriter(Writer w);
+
+PrintWriter can communicate with file directly and it will take the support of writer object.
+ex:
+	PrintWriter pw = new PrintWriter("ccc.txt");
+	PrintWriter pw = new PrintWriter(new FileWriter("ccc.txt"));
+
+The main advanced of PrintWriter over FileWriter and BufferedWriter is using PrintWriter we can insert any type of data. If you have primitive values then PrintWriter is recommanded to use.
+
+
+Methods 
+-------
+
+1) write(int ch)
+2) write(char[] ch)
+3) write(String s)
+4) flush()
+5) close()
+
+or 
+
+1) println(int i)
+2) println(char ch)
+3) println(double d);
+4) println(String s);
+5) println(boolean b);
+
+or
+
+1) print(int i)
+2) print(char ch)
+3) print(double d);
+4) print(String s);
+5) print(boolean b);
+
+ex:
+---
+
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		try(PrintWriter pw = new PrintWriter("ccc.txt");)
+		{
+			pw.write(98); // b
+			pw.println(98);//98
+			pw.println('a');
+			pw.println(true);
+			pw.println(10.5d);
+			pw.println("java");
+			pw.flush();
+			System.out.println("Please check the location");
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Various ways to provide inputs in java
+=======================================
+There are four ways to provide inputs in java.
+
+1) Command line argument 
+
+2) BufferedReader class 
+
+3) Console class 
+
+4) Scanner class 
+
+
+1) Command line argument 
+------------------------
+class Test  
+{
+	public static void main(String[] args)
+	{
+		String name = args[0];
+		System.out.println("Welcome :"+name);
+	}
+}
+o/p:
+	javac  Test.java
+	java   Test  LinusTorvalds
+
+
+2) BufferedReader class 
+-----------------------
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)throws IOException 
+	{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		System.out.println("Enter the name :");
+		String name = br.readLine();
+		System.out.println("Welcome :"+name);
+	}
+}
+
+3) Console class 
+----------------
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args)throws IOException 
+	{
+		Console c = System.console();
+		System.out.println("Enter the name :");
+		String name = c.readLine();
+		System.out.println("Welcome :"+name);
+	}
+}
+
+4) Scanner class 
+----------------
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int no = sc.nextInt();
+		
+		System.out.println("Enter the name :");
+		String name = sc.next();
+		
+		System.out.println("Enter the fee :");
+		double fee = sc.nextDouble();
+		
+		System.out.println(no+" "+name+" "+fee);
+	}
+}
+
+Assignment 
+===========
+Q) Write a java program to copy the data from one file to another file?
+
+input:
+	my.txt 
+	-----
+	a
+	bc
+	def
+
+											class:43
+										      -------------
+Q) Write a java program to copy the data from one file to another file?
+
+import java.io.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try(
+			FileInputStream fis = new FileInputStream("source.txt");
+			FileOutputStream fos = new FileOutputStream("destination.txt");
+		    )
+		{
+			int byteRead;
+			while((byteRead = fis.read())!=-1)
+			{
+				fos.write(byteRead);
+			}
+			System.out.println("Data Copied");
+		}
+		catch(IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+
+
+Serialization 
+=============
+The process of storing object data into a file is called serialization.
+
+Converting object state to file state is called serialization.
+
+To perform  serialization we required ObjectOutputStream and FileOutputStream.
+
+We can perform serialization only for serialized objects.
+
+To create serialized object our class must implements Serializable interface.
+
+Serializable is a marker interface if we use that interface we will get some ability from JVM.
+
+Diagram: class43.1
+
+ex:
+----
+import java.io.*;
+class Person implements Serializable 
+{
+	private int age;
+	private String name;
+	
+	Person(int age,String name)
+	{
+		this.age=age;
+		this.name=name;
+	}
+	
+	public String toString()
+	{
+		return age+" "+name;
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Person p = new Person(27,"Alan");	
+		
+		//store the data in a file 
+		try(
+			ObjectOutputStream ostream = 
+				new ObjectOutputStream(new FileOutputStream("abc.txt"));
+			)
+		{
+				ostream.writeObject(p);
+				System.out.println("Serialization Done");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+transient
+=========
+A transient means "Not serialized".
+
+If we don't need serialization for any perticular variable then we need to declare that variable as transient. But JVM will store default value for that variable.
+
+ex:
+----
+import java.io.*;
+class Person implements Serializable 
+{
+	private int age;
+	private String name;
+	transient private String address;
+	
+	Person(int age,String name,String address)
+	{
+		this.age=age;
+		this.name=name;
+		this.address=address;
+	}
+	
+	public String toString()
+	{
+		return age+" "+name+" "+address;
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Person p = new Person(27,"Alan","Hyd");	
+		
+		//store the data in a file 
+		try(
+			ObjectOutputStream ostream = 
+				new ObjectOutputStream(new FileOutputStream("abc.txt"));
+			)
+		{
+				ostream.writeObject(p);
+				System.out.println("Serialization Done");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+
+
+Deserialization 
+=============
+The process of taking the data from a file and representing an object is called deserialization.
+
+Converting file state to object state is called deserialization.
+
+To perform deserialization we required ObjectInputStream and FileInputStream.
+
+We can perform deserialization only for serialized objects.
+
+To create serialized object our class must implements Serializable interface.
+
+Serializable is a marker interface if we use that interface we will get some ability from JVM.
+
+Diagram: class43.2
+
+import java.io.*;
+class Person implements Serializable 
+{
+	private int age;
+	private String name;
+	transient private String address;
+	
+	Person(int age,String name,String address)
+	{
+		this.age=age;
+		this.name=name;
+		this.address=address;
+	}
+	
+	public String toString()
+	{
+		return age+" "+name+" "+address;
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+	
+		
+		//store the data in a file 
+		try(
+			ObjectInputStream istream = 
+				new ObjectInputStream(new FileInputStream("abc.txt"));
+			)
+		{
+				Person p = (Person) istream.readObject();
+				System.out.println(p);
+		}
+		catch (IOException | ClassNotFoundException e)
+		{
+			e.printStackTrace();
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
